@@ -9,6 +9,6 @@ The two original image files were retrieved from the approved deployment asset p
 
 The originals contain no EXIF entries. The CMPDI demonstration photograph is not evidence of institutional endorsement or adoption.
 
-The installer embeds the hero source and integrates it into an existing public landing page. It is preserved for provenance, not as an instruction to modify the live service. The original AWS installer SHA-256 is `f48e7b700e06aed72b9c9eaf568500fb8f47e33883b2d7e6414d7437340d84d1`; the repository copy is retrieved from the chat file representation and its byte-for-byte integrity has not been established.
+The installer embeds the hero source and integrates it into an existing public landing page. It is preserved for provenance, not as an instruction to modify the live service. The original AWS installer SHA-256 is `f48e7b700e06aed72b9c9eaf568500fb8f47e33883b2d7e6414d7437340d84d1`; on December 1, 2026 the original object was retrieved from the AWS deployment release bucket and compared byte-for-byte with the repository blob using its base64 representation. The original is 51,082 bytes; the archived Git blob `cc9ce0efe8ded2c5872aa6a6ae53fdbdace688fd` matches exactly. A limited credential-pattern scan of the retrieved installer returned no matches. See [installer provenance record](installer-provenance.json).
 
 The pinned recovery-test commit remains the verified hackathon code reference.

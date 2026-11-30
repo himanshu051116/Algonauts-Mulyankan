@@ -1,0 +1,17 @@
+{
+  "verification_date": "2026-12-01",
+  "scope": "initial V8.1 frontend integration installer, not complete frontend or running image",
+  "archive_path": "docs/aws-hackathon/frontend-snapshot/mulyankan-v81-install.py",
+  "aws_object_sha256": "f48e7b700e06aed72b9c9eaf568500fb8f47e33883b2d7e6414d7437340d84d1",
+  "aws_object_size_bytes": 51082,
+  "aws_metadata_sha256_matches": true,
+  "github_blob_sha": "cc9ce0efe8ded2c5872aa6a6ae53fdbdace688fd",
+  "byte_for_byte_match": true,
+  "method": "Read original deployment object via S3 GetObject; verify content length and SHA-256 against metadata and prior recorded digest; compare exact base64 bytes with repository blob.",
+  "credential_pattern_scan": {
+    "scope": "common AWS, GitHub, private-key, signed URL, OpenAI, Supabase, JWT formats",
+    "matches": 0,
+    "complete_security_audit": false
+  },
+  "running_deployment_parity_verified": false
+}
