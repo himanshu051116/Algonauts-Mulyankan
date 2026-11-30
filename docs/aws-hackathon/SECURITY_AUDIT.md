@@ -12,6 +12,7 @@ This is a non-destructive deployment audit dated 30 November 2026. It does not c
 | Medium | No additional trail appeared in the trail inventory request. That does not exclude CloudTrail Event History or external logging. Docker log counts are not central monitoring. | Cloud audit, service observability | Establish tenant-appropriate log retention and alarms for error, backup and job conditions. |
 | Medium verification gap | Live access control was checked on the unauthenticated proposal list. No independent perimeter rate-limit or resource-exhaustion test was run. | Reverse proxy and application | Verify throttling and bounded worker concurrency on synthetic staging traffic. |
 | Low | npm audit returned zero production advisories for the reviewed local JavaScript lockfile. This does not cover Python, OS and image packages or imply ongoing safety. | Build and dependencies | Scan actual immutable images and Python lock inputs in CI. |
+| Medium | The public repository's frontend lockfile initially returned five high and nine moderate advisory entries. An in-range lockfile update reduced this to zero high or critical entries and two moderate entries involving React Router. Frontend lint and build passed. | Judge-facing branch | The remaining advisory remediation calls for a router major-version migration. The lockfile update has not been deployed to AWS. |
 
 ### Verified controls
 
