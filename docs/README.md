@@ -9,7 +9,8 @@ Start with the guide relevant to your task.
 | Expert validation | [Shadow pilot](MULYANKAN_0.8_EXPERT_VALIDATION_SHADOW_PILOT.md) |
 | Local development | [Contributor guide](../CONTRIBUTING.md) · [Windows runtime](LOCAL_WINDOWS_RUNTIME.md) |
 | Deployment | [Production deployment](PRODUCTION_DEPLOYMENT.md) · [Upgrade and rollback](UPGRADE_AND_ROLLBACK_0.8.0.md) |
-| Release verification | [Validation](FINAL_RELEASE_VALIDATION.md) · [Changelog](../CHANGELOG_MULYANKAN_REBUILD.md) |
+| Release verification | [Release process](RELEASE_PROCESS.md) · [Validation](FINAL_RELEASE_VALIDATION.md) · [Changelog](../CHANGELOG_MULYANKAN_REBUILD.md) |
+| Engineering decisions | [Architecture decision records](adr/README.md) · [Roadmap](ROADMAP.md) |
 | AWS review | [Hackathon evidence index](aws-hackathon/README.md) · [Benchmark](aws-hackathon/BEFORE_AFTER_BENCHMARK.md) |
 | Frontend provenance | [V8.1 integration archive](aws-hackathon/frontend-snapshot/README.md) |
 | Security | [Disclosure policy](../SECURITY.md) · [AWS security audit](aws-hackathon/SECURITY_AUDIT.md) |
