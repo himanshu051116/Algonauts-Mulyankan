@@ -316,3 +316,45 @@ def test_release_excludes_obsolete_broken_source_copies(tmp_path: Path) -> None:
     with zipfile.ZipFile(output / "mulyankan-9.9.9-source.zip") as archive:
         names = set(archive.namelist())
     assert not any("original-broken" in name for name in names)
+
+
+def test_release_rejects_aws_and_github_credential_patterns(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    _write_minimal_source(source)
+    docs = source / "docs"
+    docs.mkdir()
+    samples = [
+        ("AK" + "IA" + "A" * 16, "AWS access key identifier"),
+        ("gh" + "p_" + "B" * 36, "GitHub token"),
+        ("X-Amz-" + "Signature=" + "c" * 64, "AWS presigned signature"),
+    ]
+    for value, expected in samples:
+        (docs / "fixture.txt").write_text(value, encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(RELEASE_SCRIPT), "--source", str(source),
+             "--output-dir", str(tmp_path / "output")],
+            check=False, capture_output=True, text=True,
+        )
+        diagnostic = result.stdout + result.stderr
+        assert result.returncode != 0
+        assert expected in diagnostic
+        assert value not in diagnostic
+
+
+def test_release_excludes_private_key_file_types(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    output = tmp_path / "output"
+    source.mkdir()
+    _write_minimal_source(source)
+    docs = source / "docs"
+    docs.mkdir()
+    for suffix in (".key", ".pem", ".p12", ".pfx"):
+        (docs / ("fixture" + suffix)).write_bytes(b"synthetic fixture")
+    subprocess.run(
+        [sys.executable, str(RELEASE_SCRIPT), "--source", str(source),
+         "--output-dir", str(output)],
+        check=True, capture_output=True, text=True,
+    )
+    with zipfile.ZipFile(output / "mulyankan-9.9.9-source.zip") as archive:
+        assert not any("fixture" in name for name in archive.namelist())

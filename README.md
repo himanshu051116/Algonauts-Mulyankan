@@ -1,12 +1,28 @@
 # Mulyankan
 
-[![Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml/badge.svg)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml)
-
 **Evidence-grounded preliminary scrutiny for coal research and development proposals.**
 
-The current pilot runs on AWS in Sydney. The public overview is available before sign-in. The proposal workspace requires an approved account. [Open the AWS pilot](https://mulyankan.noip.at/)
+[![Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml/badge.svg?branch=codex%2Faws-hackathon-readiness)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml)
+[![Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml/badge.svg?branch=codex%2Faws-hackathon-readiness)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml)
 
-For **Let the Agent Review You**, start with the [AWS submission package](docs/aws-hackathon/README.md), [running architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md), and [readiness report](docs/aws-hackathon/FINAL_READINESS_REPORT.md). The public source history and running AWS release differ. The package records deployment provenance and review status. The documented official review assessed 261 practices (coverage, not compliance). The selected REL09-BP04 improvement increased correct synthetic recovery verdicts from 6/12 to 12/12, rejecting all nine invalid inputs. [Review](docs/aws-hackathon/OFFICIAL_REVIEW.md) · [Benchmark and limitations](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md) · [Submission narrative](docs/aws-hackathon/SUBMISSION_WRITEUP.md). The public AWS frontend was subsequently rebuilt separately; its exact source parity with this branch remains unverified. The earlier prototype video is not the dedicated hackathon before-and-after recording.
+[Live AWS pilot](https://mulyankan.noip.at/) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation contract](EVALUATION_SYSTEM.md) · [AWS review and benchmark](docs/aws-hackathon/README.md) · [Developer guide](CONTRIBUTING.md)
+
+Mulyankan combines deterministic eligibility rules, document extraction, criterion-level evidence contracts and advisory machine learning. It keeps institutional decisions with authorized human reviewers. The application is an independent pilot, not an official government evaluation service.
+
+| Evaluation framework | Evidence policy | Cloud reliability |
+|---|---|---|
+| 23 criteria · 6 categories · 100 marks | Withhold unsupported scores | 12/12 correct synthetic recovery verdicts |
+
+## AWS architecture improvement
+
+The AWS Agent Toolkit Well-Architected Review documented 261 practices assessed, not 261 practices passed. For REL09-BP04, an isolated PostgreSQL rehearsal improved correct synthetic recovery verdicts from 6/12 to 12/12 and rejected all nine invalid inputs. These are controlled recovery results, not AI accuracy or a production disaster-recovery guarantee.
+
+- [Official review summary](docs/aws-hackathon/OFFICIAL_REVIEW.md)
+- [Benchmark and limitations](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md)
+- [Pinned, CI-tested recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/6692ef7c04633c5754b8cbbe3898b9056fb7310a)
+- [Submission narrative](docs/aws-hackathon/SUBMISSION_WRITEUP.md)
+
+**Release status:** application source version 0.8.0; AWS public landing-page integration V8.1 is separately archived. Exact deployed source parity remains unverified. The public site requires an approved account for the proposal workspace. The older prototype video is not the dedicated hackathon recording.
 
 <div align="center">
   <img src="docs/assets/screenshots/scrutiny-dashboard.png" width="900" alt="Mulyankan scrutiny dashboard" />
@@ -246,7 +262,12 @@ pytest -q
 
 For a code-oriented tour of the important files, see [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md).
 
-## License
+## Project governance
+
+- [Contributing and development workflow](CONTRIBUTING.md)
+- [Security and responsible disclosure](SECURITY.md)
+- [Documentation index](docs/README.md)
+- [Release and operations guide](docs/PRODUCTION_DEPLOYMENT.md)
 
 No repository license has been declared. Contact the project owner for reuse permissions.
 
@@ -332,8 +353,8 @@ If you want to go deeper after reading the code:
 
 Mulyankan is the hackathon project of **Team Algonauts**. The repository contains the application code, evaluation rules, model artifacts, tests and technical notes used for the submitted build.
 
-## Current version
+## Application source version
 
-**0.8.0**
+**0.8.0** — the version of the application in this repository, distinct from the AWS public landing-page revision.
 
 The public GitHub repository was initialized from the team's working source snapshot during final submission preparation on 9 August 2026. Earlier implementation changes are documented in the migrations, changelog and phased development notes; the Git commit log is used only for activity that actually occurred after repository initialization.
