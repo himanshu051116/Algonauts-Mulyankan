@@ -360,6 +360,8 @@ def main() -> None:
     output_dir = args.output_dir.resolve()
     package_json = json.loads((source / "package.json").read_text(encoding="utf-8"))
     version = args.version or str(package_json["version"])
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?", version):
+        raise SystemExit("Invalid release version; use a numeric version or prerelease")
     archive_root = f"mulyankan-{version}"
     if output_dir == source:
         raise SystemExit("Output directory must not be the source directory")
@@ -376,15 +378,18 @@ def main() -> None:
             if output_is_inside_source and source_path.is_relative_to(output_dir):
                 continue
             relative = source_path.relative_to(source)
-            if source_path.is_dir():
-                continue
             if not is_allowlisted(relative):
-                excluded_by_allowlist += 1
+                if not source_path.is_dir():
+                    excluded_by_allowlist += 1
+                continue
+            if should_exclude(relative):
                 continue
             if source_path.is_symlink():
                 raise SystemExit(f"Release source contains a symbolic link: {relative}")
-            if should_exclude(relative):
+            if source_path.is_dir():
                 continue
+            if not source_path.is_file():
+                raise SystemExit(f"Release source is not a regular file: {relative}")
             destination = staging_root / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source_path, destination)

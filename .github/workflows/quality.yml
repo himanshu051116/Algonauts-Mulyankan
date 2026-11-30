@@ -112,3 +112,43 @@ jobs:
 
       - name: Audit high-severity dependencies
         run: npm audit --audit-level=high
+
+  browser:
+    name: Browser smoke tests (synthetic services)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci --no-audit --no-fund
+      - name: Build with isolated synthetic configuration
+        env:
+          VITE_SUPABASE_URL: http://127.0.0.1:4174
+          VITE_SUPABASE_PUBLISHABLE_KEY: synthetic-test-key
+          VITE_API_URL: http://127.0.0.1:4174
+          VITE_PUBLIC_APP_URL: http://127.0.0.1:4174
+        run: npm run build
+      - name: Install pinned browser test tooling
+        run: |
+          python -m pip install playwright==1.65.2
+          python -m playwright install --with-deps chromium
+      - name: Run local browser checks
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4174 --strictPort > /tmp/mulyankan-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4174/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4174/ >/dev/null
+          python scripts/browser/smoke.py

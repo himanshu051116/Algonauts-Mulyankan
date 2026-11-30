@@ -522,7 +522,7 @@ function App() {
     return session ? <ResetPasswordPage /> : <InvalidPasswordRecoveryLink />;
   }
   return session ? (
-    <Workspace session={session} />
+    <Workspace key={session.user.id} session={session} />
   ) : (
     <Auth callbackFailed={isAuthCallback} />
   );

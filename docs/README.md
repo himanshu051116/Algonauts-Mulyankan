@@ -8,6 +8,7 @@ Start with the guide relevant to your task.
 | Evaluation behavior | [Evaluation contract](../EVALUATION_SYSTEM.md) · [Validation plan](ML_VALIDATION_PLAN.md) |
 | Expert validation | [Shadow pilot](MULYANKAN_0.8_EXPERT_VALIDATION_SHADOW_PILOT.md) |
 | Local development | [Contributor guide](../CONTRIBUTING.md) · [Windows runtime](LOCAL_WINDOWS_RUNTIME.md) |
+| Browser validation | [Synthetic browser smoke suite](BROWSER_TESTING.md) |
 | Deployment | [Production deployment](PRODUCTION_DEPLOYMENT.md) · [Upgrade and rollback](UPGRADE_AND_ROLLBACK_0.8.0.md) |
 | Release verification | [Release process](RELEASE_PROCESS.md) · [Validation](FINAL_RELEASE_VALIDATION.md) · [Changelog](../CHANGELOG_MULYANKAN_REBUILD.md) |
 | Engineering decisions | [Architecture decision records](adr/README.md) · [Roadmap](ROADMAP.md) |

@@ -21,3 +21,7 @@ Record the exact Git revision, source-tree digest, image ID, migration version, 
 The history scanner covers reachable text blobs in available local refs and skips binaries and files above 8 MiB; it does not prove that history is free of every credential. Inspect excluded items and sensitive documents separately. The source verifier checks archive structure and integrity but does not establish identity of live containers.
 
 See [security policy](../SECURITY.md), [deployment guide](PRODUCTION_DEPLOYMENT.md), [frontend provenance](aws-hackathon/frontend-snapshot/README.md) and [recovery benchmark](aws-hackathon/BEFORE_AFTER_BENCHMARK.md).
+
+## Archive integrity controls
+
+The builder validates version syntax and rejects symbolic links and special files in included source paths. The verifier rejects noncanonical member names, special entries and inconsistent archive roots, and cross-checks the SBOM digest against the manifest. A checksum demonstrates integrity relative to the supplied sidecar, not authenticity; obtain packages from an independently trusted release reference.

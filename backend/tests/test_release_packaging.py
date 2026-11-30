@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import stat
 import subprocess
 import sys
 import zipfile
@@ -358,3 +360,40 @@ def test_release_excludes_private_key_file_types(tmp_path: Path) -> None:
     )
     with zipfile.ZipFile(output / "mulyankan-9.9.9-source.zip") as archive:
         assert not any("fixture" in name for name in archive.namelist())
+
+
+def test_release_rejects_unsafe_version(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    _write_minimal_source(source)
+    result = subprocess.run(
+        [sys.executable, str(RELEASE_SCRIPT), "--source", str(source),
+         "--output-dir", str(tmp_path / "output"), "--version", "../invalid"],
+        check=False, capture_output=True, text=True,
+    )
+    assert result.returncode != 0
+    assert "Invalid release version" in result.stdout + result.stderr
+
+
+def test_release_verifier_rejects_noncanonical_and_special_members(tmp_path: Path) -> None:
+    archive = tmp_path / "mulyankan-9.9.9-source.zip"
+    for filename, mode, expected in (
+        ("mulyankan-9.9.9/./fixture", stat.S_IFREG, "noncanonical member path"),
+        ("mulyankan-9.9.9/link", stat.S_IFLNK, "nonregular member"),
+        ("mulyankan-9.9.9/a//b", stat.S_IFREG, "noncanonical member path"),
+    ):
+        with zipfile.ZipFile(archive, "w") as package:
+            info = zipfile.ZipInfo(filename)
+            info.create_system = 3
+            info.external_attr = (mode | 0o644) << 16
+            package.writestr(info, "synthetic fixture")
+        checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
+        archive.with_suffix(".zip.sha256").write_text(
+            f"{checksum}  {archive.name}\n", encoding="utf-8"
+        )
+        result = subprocess.run(
+            [sys.executable, str(VERIFY_SCRIPT), "--archive", str(archive)],
+            check=False, capture_output=True, text=True,
+        )
+        assert result.returncode != 0
+        assert expected in result.stdout

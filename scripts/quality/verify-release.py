@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import stat
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import BinaryIO
@@ -232,9 +233,27 @@ def verify_release(archive: Path) -> dict[str, object]:
         raise VerificationError("Release archive is not a valid ZIP package") from exc
 
     with package:
-        infos = [info for info in package.infolist() if not info.is_dir()]
-        if not infos or len(infos) > MAX_MEMBER_COUNT:
+        all_infos = package.infolist()
+        if not all_infos or len(all_infos) > MAX_MEMBER_COUNT:
             raise VerificationError("Release archive has an invalid member count")
+        for info in all_infos:
+            raw_name = info.orig_filename
+            parts = raw_name.rstrip("/").split("/")
+            if (
+                "\x00" in raw_name
+                or "\\" in raw_name
+                or any(part in ("", ".", "..") for part in parts)
+                or any(":" in part for part in parts)
+            ):
+                raise VerificationError("Release archive has an unsafe or noncanonical member path")
+            mode = stat.S_IFMT(info.external_attr >> 16)
+            if info.create_system == 3 and mode not in (0, stat.S_IFREG, stat.S_IFDIR):
+                raise VerificationError("Release archive contains a nonregular member")
+            if mode == stat.S_IFDIR and not info.is_dir():
+                raise VerificationError("Release archive contains an inconsistent directory entry")
+        infos = [info for info in all_infos if not info.is_dir()]
+        if not infos:
+            raise VerificationError("Release archive has no file members")
         names = [info.filename for info in infos]
         if len(names) != len(set(names)):
             raise VerificationError("Release archive contains duplicate member names")
@@ -245,6 +264,8 @@ def verify_release(archive: Path) -> dict[str, object]:
         if len(roots) != 1:
             raise VerificationError("Release archive must contain one top-level directory")
         root = next(iter(roots))
+        if not re.fullmatch(r"mulyankan-[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?", root):
+            raise VerificationError("Release archive has an invalid root")
 
         total_size = 0
         relative_infos: dict[str, zipfile.ZipInfo] = {}
@@ -276,6 +297,8 @@ def verify_release(archive: Path) -> dict[str, object]:
         manifest = json.loads(package.read(manifest_name))
         if not isinstance(manifest, dict):
             raise VerificationError("Release manifest root must be an object")
+        if manifest.get("product") != "Mulyankan" or root != f"mulyankan-{manifest.get('version')}":
+            raise VerificationError("Release manifest product or version does not match archive root")
         entries = _manifest_entries(manifest)
 
         payload_paths = set(relative_infos) - {"RELEASE_MANIFEST.json"}
@@ -310,6 +333,9 @@ def verify_release(archive: Path) -> dict[str, object]:
         sbom_info = relative_infos.get("SBOM.cyclonedx.json")
         if sbom_info is None:
             raise VerificationError("CycloneDX SBOM is missing")
+        with package.open(sbom_info) as handle:
+            if sbom_meta.get("sha256") != _stream_sha256(handle):
+                raise VerificationError("SBOM digest does not match manifest metadata")
         sbom = json.loads(package.read(sbom_info))
         if (
             not isinstance(sbom, dict)
