@@ -64,4 +64,6 @@ The app uses Supabase for identity. AWS hosts the application and storage. The p
 
 CloudWatch returned 24 hourly CPU datapoints. Their hourly averages averaged 4.13%, and the highest recorded hourly maximum was 19.70%. An instantaneous EC2 check reported 639 MiB host memory used, 1.1 GiB available, and about 9 GiB of the 32 GiB volume in use. The observation window and sample load do not justify rightsizing on their own. The primary recurring cost drivers are EC2, EBS, the public IPv4 address, storage and requests.
 
+A separate 24-hour CloudWatch CPU-credit check returned 24 hourly datapoints with an observed balance of 389.98 to 576.0. This describes the sampled period. Peak intake and queue capacity remain unmeasured. [CPU credit summary](evidence/cpu-credit-24h.json)
+
 The November Cost Explorer query was available. It reports estimated account-level net unblended costs across services, which may include discounts or credits. No workload-specific gross monthly run rate or eligibility guarantee was established. The architecture has no dedicated load balancer, NAT gateway, or managed RDS cluster in the observed stack.
