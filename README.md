@@ -6,7 +6,7 @@
 
 The current pilot runs on AWS in Sydney. The public overview is available before sign-in. The proposal workspace requires an approved account. [Open the AWS pilot](https://mulyankan.noip.at/)
 
-For **Let the Agent Review You**, start with the [AWS submission package](docs/aws-hackathon/README.md), [running architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md), and [readiness report](docs/aws-hackathon/FINAL_READINESS_REPORT.md). The public source history and running AWS release differ. The package records the deployment provenance and review status.
+For **Let the Agent Review You**, start with the [AWS submission package](docs/aws-hackathon/README.md), [running architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md), and [readiness report](docs/aws-hackathon/FINAL_READINESS_REPORT.md). The public source history and running AWS release differ. The package records deployment provenance and review status. The documented official review assessed 261 practices (coverage, not compliance). The selected REL09-BP04 improvement increased correct synthetic recovery verdicts from 6/12 to 12/12, rejecting all nine invalid inputs. [Review](docs/aws-hackathon/OFFICIAL_REVIEW.md) · [Benchmark and limitations](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md) · [Submission narrative](docs/aws-hackathon/SUBMISSION_WRITEUP.md). The public AWS frontend was subsequently rebuilt separately; its exact source parity with this branch remains unverified. The earlier prototype video is not the dedicated hackathon before-and-after recording.
 
 <div align="center">
   <img src="docs/assets/screenshots/scrutiny-dashboard.png" width="900" alt="Mulyankan scrutiny dashboard" />
