@@ -2,10 +2,10 @@
 
 **Evidence-grounded preliminary scrutiny for coal research and development proposals.**
 
-[![Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml/badge.svg?branch=codex%2Faws-hackathon-readiness)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml)
-[![Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml/badge.svg?branch=codex%2Faws-hackathon-readiness)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml)
+[![Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml)
+[![Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml/badge.svg?branch=main)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml)
 
-[Live AWS pilot](https://mulyankan.noip.at/) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation contract](EVALUATION_SYSTEM.md) · [AWS review and benchmark](docs/aws-hackathon/README.md) · [Developer guide](CONTRIBUTING.md)
+[Live AWS pilot](https://mulyankan.noip.at/) · [Architecture](docs/ARCHITECTURE.md) · [Evaluation contract](EVALUATION_SYSTEM.md) · [AWS review and benchmark](docs/aws-hackathon/README.md) · [Developer guide](CONTRIBUTING.md) · [Release process](docs/RELEASE_PROCESS.md) · [Engineering roadmap](docs/ROADMAP.md)
 
 Mulyankan combines deterministic eligibility rules, document extraction, criterion-level evidence contracts and advisory machine learning. It keeps institutional decisions with authorized human reviewers. The application is an independent pilot, not an official government evaluation service.
 

@@ -1,0 +1,93 @@
+name: Prepare verified release
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_draft:
+        description: Create a GitHub draft release after verification
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require successful checks on the exact main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for workflow in quality.yml postgres-recovery.yml credential-history.yml; do
+            gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs" \
+              -f head_sha="$GITHUB_SHA" -f branch=main -f status=success -f event=push \
+              --jq '.workflow_runs | length' | grep -Eq '^[1-9][0-9]*$'
+          done
+      - name: Scan available Git history
+        run: python scripts/quality/scan_git_history.py
+      - name: Build and verify allowlisted source archive
+        run: |
+          python scripts/quality/create-release.py --source . --output-dir /tmp/mulyankan-release
+          python scripts/quality/verify-release.py --release-dir /tmp/mulyankan-release > /tmp/mulyankan-release/verification.json
+          python -c 'import json,os; r=json.load(open("/tmp/mulyankan-release/verification.json")); assert r["verified"] and r["source_revision"] == os.environ["GITHUB_SHA"]'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-${{ github.sha }}
+          path: /tmp/mulyankan-release/
+          if-no-files-found: error
+          retention-days: 14
+
+  draft:
+    if: github.ref == 'refs/heads/main' && inputs.create_draft
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-candidate-${{ github.sha }}
+          path: /tmp/mulyankan-release
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recheck artifact and release version
+        id: version
+        run: |
+          set -euo pipefail
+          python scripts/quality/verify-release.py --release-dir /tmp/mulyankan-release > /tmp/recheck.json
+          python -c 'import json,os,re; r=json.load(open("/tmp/recheck.json")); v=json.load(open("package.json"))["version"]; assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",v) and r["version"]==v and r["source_revision"]==os.environ["GITHUB_SHA"]; print("version="+v)' >> "$GITHUB_OUTPUT"
+      - name: Create draft only (owner reviews before publishing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          # Do not overwrite an existing tag or release.
+          if gh release view "$tag" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' "Verified source candidate at $GITHUB_SHA. AWS deployment parity and institutional validation are not established. See the repository release process and evaluation contract." > /tmp/release-notes.txt
+          gh release create "$tag" /tmp/mulyankan-release/* \
+            --draft --target "$GITHUB_SHA" --title "Mulyankan $VERSION" --notes-file /tmp/release-notes.txt

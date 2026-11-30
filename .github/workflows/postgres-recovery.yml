@@ -1,10 +1,9 @@
 name: Synthetic PostgreSQL recovery
 
 on:
+  push:
+    branches: [main]
   pull_request:
-    paths:
-      - 'scripts/backup/verify-postgres-recovery.sh'
-      - '.github/workflows/postgres-recovery.yml'
   workflow_dispatch:
   schedule:
     - cron: '31 4 1 * *'
@@ -18,6 +17,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Run synthetic restore and recovery regression checks
         run: |
           docker pull postgres:16-alpine
