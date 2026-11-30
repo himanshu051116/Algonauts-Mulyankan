@@ -20,3 +20,14 @@ AWS requires an original AWS project reviewed using the Agent Toolkit skill, an 
 - [ ] Submit the final project links and confirm receipt in the official portal.
 
 The checklist records verified evidence and open tasks, not confirmation of eligibility or acceptance. The earlier deadline discrepancy was recorded during the audit; current portal availability must be checked directly. Do not infer submission from the existence of these files.
+
+## Final verification addendum — December 1, 2026
+
+- [x] Inspect actual latest recovery CI output and preserve separate reproduction evidence.
+- [x] Document REL09-BP04 as partially remediated, not fully resolved.
+- [x] Verify EC2 infrastructure checks (running; instance and system checks OK).
+- [ ] Recheck signed-out homepage and HTTP readiness; infrastructure status does not establish application readiness.
+- [ ] Attach original reviewed and redacted Agent Toolkit ledger or selected original finding; the public summary is not the original output.
+- [ ] Confirm official portal acceptance, public video access and final receipt.
+
+See [final verification record](FINAL_VERIFICATION.md).
