@@ -1,0 +1,13 @@
+run,case,expected,catalog_only,verified_restore,restore_verification_ms
+1,valid,accept,accept,accept,186
+1,wrong-data,reject,accept,reject,158
+1,truncated,reject,accept,reject,70
+1,missing,reject,reject,reject,
+2,valid,accept,accept,accept,185
+2,wrong-data,reject,accept,reject,185
+2,truncated,reject,accept,reject,98
+2,missing,reject,reject,reject,
+3,valid,accept,accept,accept,181
+3,wrong-data,reject,accept,reject,187
+3,truncated,reject,accept,reject,99
+3,missing,reject,reject,reject,

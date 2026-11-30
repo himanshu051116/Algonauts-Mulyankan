@@ -13,9 +13,12 @@ Evidence here is limited to material appropriate for a public repository. The au
 | [Frontend test output](frontend-suite.txt) | Local Node tests and lint |
 | [Backend test outcome](backend-suite.txt) | Local pytest result with machine path excluded |
 | [Recovery benchmark output](recovery-benchmark.csv) | Four synthetic PostgreSQL archive cases over three runs on the audited AWS host |
+| [Separate CI reproduction CSV](recovery-ci-reproduction.csv) | Actual output rows extracted from the later successful GitHub job; not the original AWS timings |
 
 The original Agent Toolkit rows are retained in the local review ledger. See the [review status](../OFFICIAL_REVIEW.md) and [benchmark](../BEFORE_AFTER_BENCHMARK.md).
 
 ## Subsequent GitHub verification
 
 The later source snapshot [45ac4e0](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a) passed [repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197136), [synthetic recovery](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197098) and [credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197020). These CI results are separate from the November 30 AWS probes. They do not establish current live source parity, actual institutional validation or a complete production backup recovery.
+
+[CI reproduction methodology and job link](CI_RECOVERY_REPRODUCTION.md). The original full agent ledger was not available during this final verification and has not been reconstructed or claimed to be attached.

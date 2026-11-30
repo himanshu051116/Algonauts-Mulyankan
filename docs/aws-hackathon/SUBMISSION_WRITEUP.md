@@ -37,7 +37,9 @@ On November 30, 2026, the same PostgreSQL 16 image as the workload was used for 
 
 The successful fixture contained two synthetic proposals and 46 criterion outcomes. Verification improved correct verdicts by 50 percentage points. The time measures the isolated restore-and-digest step, excluding whole-application recovery. This is not AI accuracy, a measured production RTO/RPO or proof of independent production backups.
 
-[Benchmark protocol](BEFORE_AFTER_BENCHMARK.md) · [Raw results](evidence/recovery-benchmark.csv).
+[Benchmark protocol](BEFORE_AFTER_BENCHMARK.md) · [Raw AWS results](evidence/recovery-benchmark.csv) · [Independent CI reproduction](evidence/CI_RECOVERY_REPRODUCTION.md).
+
+The later CI run reproduced the same 6/12 to 12/12 correctness result on its own runner. The post-change finding is classified as **partially remediated** based on the available evidence, not a new official agent review or a full production recovery claim.
 
 ## Verification and limitations
 
