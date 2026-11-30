@@ -10,4 +10,4 @@ Mulyankan is an AWS-hosted pilot for evidence-grounded preliminary scrutiny of c
 - [Submission write-up](SUBMISSION_WRITEUP.md), [three-minute script](VIDEO_SCRIPT.md), [readiness report](FINAL_READINESS_REPORT.md), and [submission checklist](SUBMISSION_CHECKLIST.md)
 - [Evidence index](evidence/README.md)
 
-Audit date: 30 November 2026. The synthetic recovery benchmark passed. Submission status remains **blocked** pending completion of the full review, the final demonstration video and the live submission workflow evidence.
+Audit date 30 November 2026. The AWS review covered 261 practices and the synthetic recovery benchmark passed. Hackathon submission still requires a public before-and-after video and a Builder Center entry. The live application workflow remains partly verified.

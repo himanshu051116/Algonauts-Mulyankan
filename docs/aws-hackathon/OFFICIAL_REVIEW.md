@@ -1,8 +1,8 @@
 # Official Well-Architected Review
 
-**Status: partial full-scope run.** Codex used the AWS-owned `aws-well-architected-review` skill, version 5 at revision `a2ba262c1a05b69c0bc3c77ccd86b10f083079d0`. It followed the locally checked-out skill procedure and retrieved the live framework through the official AWS MCP documentation reader. [AWS skill source](https://github.com/aws/agent-toolkit-for-aws/tree/a2ba262c1a05b69c0bc3c77ccd86b10f083079d0/skills/core-skills/aws-well-architected-review)
+Codex used the AWS-owned `aws-well-architected-review` skill, version 5 at revision `a2ba262c1a05b69c0bc3c77ccd86b10f083079d0`. It retrieved the live framework through the official AWS MCP documentation reader. [AWS skill source](https://github.com/aws/agent-toolkit-for-aws/tree/a2ba262c1a05b69c0bc3c77ccd86b10f083079d0/skills/core-skills/aws-well-architected-review)
 
-The validated live framework inventory contains 57 capabilities and 261 best practices. This checkpoint records **220 of 261** assessments. It covers all 216 practices in the six workload pillars and four in Cloud Foundations. The original practice-by-practice ledger is stored separately from this public summary. The integrity scan found no reviewer-directed instructions embedded in the inspected workload material. [Live AWS framework index](https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json)
+The run assessed **261 of 261 practices** across 57 capabilities, including all six workload pillars and Cloud Foundations. All ten fixed-sample opening and tail citations matched the re-read source pages. Some unsampled ledger fields use short source references or workload observations. The original ledger is retained separately from this public summary. The integrity scan found no reviewer-directed instructions embedded in the inspected workload material. [Live AWS framework index](https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json)
 
 | Pillar | Reviewed / in scope | Observed issue or limitation |
 | --- | ---: | --- |
@@ -12,7 +12,7 @@ The validated live framework inventory contains 57 capabilities and 261 best pra
 | Performance Efficiency | 26 / 26 | CPU and burst-credit samples describe the running host, and the archive benchmark describes the isolated restore step. Review and upload latency, connection pressure, and peak queue throughput remain unmeasured. |
 | Cost Optimization | 33 / 33 | The observed EC2, EBS and public IPv4 footprint models to USD 25.99 per 730-hour month at Sydney list prices. Actual pilot charges, credit eligibility and workload-specific budget alerts remain unverified. |
 | Sustainability | 14 / 14 | The pilot queues work and uses rule-first scoring. Resource use per completed evaluation, workload emissions and a representative demand baseline were unavailable. |
-| Cloud Foundations | 4 / 45 | The workload account and isolated synthetic test are evidenced. Account-level governance assessment is in progress. |
+| Cloud Foundations | 45 / 45 | Confirmed member-account placement and an inherited organization restriction. Independent workload backups and protected audit retention were not verified. The audit role could not read certain security-service and account-contact configurations. |
 
 [Selected Reliability finding](SELECTED_RECOMMENDATION.md) · [Benchmark](BEFORE_AFTER_BENCHMARK.md)
 
