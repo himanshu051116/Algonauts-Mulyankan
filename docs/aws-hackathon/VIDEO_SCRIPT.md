@@ -1,6 +1,6 @@
 # Demo video script
 
-Target duration **2:50**, with ten seconds of margin. The scenes use the signed-out AWS homepage and public repository evidence. Show only the synthetic data and redacted results committed to the draft branch.
+Target duration **2:50**, with ten seconds of margin. The scenes use the signed-out AWS homepage and public repository evidence. Show only the synthetic data and redacted results committed to the [pinned source snapshot](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a). This recording must explain the new AWS review and recovery improvement, not reuse the previous HackMatrix demonstration as the entry video.
 
 | Time | Show | Say |
 | --- | --- | --- |

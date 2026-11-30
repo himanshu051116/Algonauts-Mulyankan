@@ -4,6 +4,10 @@
 
 Mulyankan is an independent AWS-hosted pilot for preliminary scrutiny of coal R&D proposals. Applicants submit a document package; hard eligibility rules and evidence contracts precede advisory ML. Reviewers inspect supporting passages and unresolved criteria across a 23-criterion, six-category, 100-point framework. Humans retain final decision authority. The packaged model is weakly supervised from brochure-derived examples; agreement with real institutional decisions has not been established.
 
+## Current-event contribution
+
+The research-scrutiny product predates this event. This submission concerns the AWS-hosted workload, the agent-led Well-Architected Review, the selected REL09-BP04 improvement and the measured recovery regression. [Earlier project materials](../HISTORICAL_MATERIALS.md) are historical context only.
+
 ## Architecture
 
 The pilot runs on EC2 in Sydney with Caddy HTTPS, a React frontend, FastAPI, PostgreSQL, Redis and an ARQ evaluation worker. Private S3 stores proposal files; Supabase provides identity and Systems Manager supports administration. PostgreSQL contains application state, proposal versions, criterion outcomes and review records. [Architecture and provenance](AWS_ARCHITECTURE.md) · [Public pilot](https://mulyankan.noip.at/).
@@ -37,14 +41,17 @@ The successful fixture contained two synthetic proposals and 46 criterion outcom
 
 ## Verification and limitations
 
-The audit verified public HTTPS, readiness and unauthenticated request rejection. The reviewed local source passed 305 Python tests (3 skipped) and 12 frontend tests. Full authenticated upload/evaluation and role-isolation checks remain incomplete. The synthetic recovery workflow was successful on the reviewed branch; its monthly schedule becomes active on the default branch after merge. Independent protected backups, recovery objectives and an authorised production recovery rehearsal remain future work.
+The audit verified public HTTPS, readiness and unauthenticated request rejection. The reviewed local source passed 305 Python tests (3 skipped) and 12 frontend tests. Full authenticated upload/evaluation and role-isolation checks remain incomplete. The recovery workflow is now on the default branch with push, pull-request and scheduled triggers. Later repository quality, recovery and credential history workflows passed on the pinned main snapshot. Browser smoke tests use synthetic service responses and are not proof of live applicant/reviewer authorization. Independent protected backups, recovery objectives and an authorised production recovery rehearsal remain future work.
 
 The V8.1 public frontend was built separately on AWS; exact deployed source parity with this repository and later landing edits are not verified. The public website is a demonstration, not a claim of government endorsement.
 
 ## Submission references
 
 - [Hackathon evidence index](README.md)
-- [Public code and review branch](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/codex/aws-hackathon-readiness)
+- [Pinned current repository source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a)
+- [Original CI-tested recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/6692ef7c04633c5754b8cbbe3898b9056fb7310a)
+- [Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197136) · [Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197098) · [Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197020)
+- A verified v0.8.0 source release draft was created at an earlier commit; public publication and deployed source parity are unconfirmed.
 - [Readiness and limitations](FINAL_READINESS_REPORT.md)
 - Dedicated before-and-after video: pending confirmed public link.
 - Builder Center receipt: not confirmed.
