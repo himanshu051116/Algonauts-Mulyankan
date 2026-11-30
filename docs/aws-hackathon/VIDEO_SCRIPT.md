@@ -1,14 +1,14 @@
 # Demo video script
 
-Target duration **2:50**, allowing ten seconds below the stated three-minute maximum. Use a synthetic proposal and pre-approved demonstration identities. Keep account details, proposal identifiers, tokens and email inboxes out of view.
+Target duration **2:50**, with ten seconds of margin. The scenes use the signed-out AWS homepage and public repository evidence. Show only the synthetic data and redacted results committed to the draft branch.
 
 | Time | Show | Say |
 | --- | --- | --- |
 | 0:00–0:20 | Public AWS homepage and creator credit | “Mulyankan helps reviewers scrutinise coal R&D proposals and see the evidence behind preliminary findings.” |
 | 0:20–0:50 | AWS architecture diagram | “This pilot runs in Sydney. The EC2 application uses private S3 for documents, PostgreSQL for application state, and a Redis queue with a background evaluation worker.” |
-| 0:50–1:15 | Synthetic fixture and captured score or abstention | “The rubric uses 23 criteria in six categories. Evidence is visible, and the system can withhold a total when the proposal lacks sufficient evidence. Reviewers make the final decision.” |
-| 1:15–1:45 | Official review coverage and the selected finding | “In the Reliability pillar, REL09-BP04 calls for testing backup recovery. The audit found no verified restoration routine for this workload.” Show the coverage checkpoint. |
-| 1:45–2:25 | Recovery test, diff and paired observations | “I ran both checks against the same synthetic archives in isolated PostgreSQL on AWS. Listing the catalog accepted six of nine invalid cases. Restoring and comparing the data rejected all nine and restored all three valid cases.” |
-| 2:25–2:50 | Results, limits, repo and live homepage | “The repository links the AWS architecture, review evidence, results, and known limitations.” Name any remaining validation limits in the recording. |
+| 0:50–1:15 | Public overview and the PostgreSQL box in the diagram | “Mulyankan scores evidence against 23 criteria in six categories. The system can withhold a total when evidence is insufficient, and reviewers make the final decision. PostgreSQL holds proposals, criterion results and the audit trail.” |
+| 1:15–1:45 | [Official review](OFFICIAL_REVIEW.md) and [selected finding](SELECTED_RECOMMENDATION.md) | “The AWS Agent Toolkit review identified a Reliability gap. REL09-BP04 calls for testing whether a backup can actually be restored. We found no verified restore routine for the pilot. The baseline experiment checks what an archive catalog alone can establish.” |
+| 1:45–2:25 | [Recovery script](../../scripts/backup/verify-postgres-recovery.sh) and [raw test results](evidence/recovery-benchmark.csv) | “I ran both checks on the same synthetic archives in an isolated PostgreSQL container on AWS. The catalog check accepted six of nine invalid archives. Restoring and comparing the records rejected all nine and accepted all three valid archives. This checks the records a recovery would return.” |
+| 2:25–2:50 | [Benchmark](BEFORE_AFTER_BENCHMARK.md) and [judge-facing package](README.md) | “The synthetic restore and record check took a median 235 milliseconds. Production recovery time remains unmeasured. The repository links the evidence and lets you rerun the test.” |
 
-Do not use the older portfolio walkthrough as the dedicated hackathon video. Time the final exported file and test the judge link in a signed-out browser.
+Export the dedicated recording, verify it runs three minutes or less, and open the published link in a signed-out browser. The official rules list YouTube, Vimeo, Facebook Video and Youku. [Official event rules](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you)
