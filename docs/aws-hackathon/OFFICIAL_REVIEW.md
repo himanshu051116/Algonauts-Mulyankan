@@ -2,11 +2,11 @@
 
 **Status: partial full-scope run.** Codex used the AWS-owned `aws-well-architected-review` skill, version 5 at revision `a2ba262c1a05b69c0bc3c77ccd86b10f083079d0`. It followed the locally checked-out skill procedure and retrieved the live framework through the official AWS MCP documentation reader. [AWS skill source](https://github.com/aws/agent-toolkit-for-aws/tree/a2ba262c1a05b69c0bc3c77ccd86b10f083079d0/skills/core-skills/aws-well-architected-review)
 
-The validated live framework inventory contains 57 capabilities and 261 best practices. This published checkpoint records the first **30 of 261** best-practice assessments across all six workload pillars. Cloud Foundations is in scope and pending. The detailed ledger was captured separately from this public summary. No pillar has a completed score. Review integrity scan found no embedded reviewer-directed instructions in the inspected material. [Live AWS framework index](https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json)
+The validated live framework inventory contains 57 capabilities and 261 best practices. This published checkpoint records the first **36 of 261** best-practice assessments across all six workload pillars. Cloud Foundations is in scope and pending. The detailed ledger was captured separately from this public summary. No pillar has a completed score. Review integrity scan found no embedded reviewer-directed instructions in the inspected material. [Live AWS framework index](https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json)
 
 | Pillar | Reviewed / in scope | Observed issue or limitation |
 | --- | ---: | --- |
-| Operational Excellence | 9 / 28 | Public source and live images differ. Link the release to the reviewed commit and add a scheduled canary with dependency-level alerts. |
+| Operational Excellence | 15 / 28 | Public source and live images differ. Link the release to the reviewed commit, and correlate queue, user experience and dependency telemetry. |
 | Security | 3 / 52 | Verified public TLS and S3 transport policy. Sensitive internal traffic and certificate-expiry monitoring need stronger evidence or controls. |
 | Reliability | 5 / 63 | No verified routine production restoration. The selected recovery-validation change was tested with synthetic fixtures. |
 | Performance Efficiency | 5 / 26 | One 24-hour CPU sample is insufficient for rightsizing. Track queue age and guest pressure during representative workloads. |

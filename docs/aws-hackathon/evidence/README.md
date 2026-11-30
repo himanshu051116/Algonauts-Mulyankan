@@ -10,7 +10,7 @@ Evidence here is limited to material appropriate for a public repository. The au
 | [Authenticated browser observations](authenticated-smoke.txt) | Administrator sign-in, reload and sign-out plus the declined synthetic attachment gate |
 | [Desktop capture](homepage-desktop.png) and [mobile capture](homepage-mobile.png) | Anonymous homepage against the audited AWS hostname |
 | [Source provenance](source-provenance.json) | SHA-256 comparison between deployed trees, frozen source export, local source and GitHub |
-| [Frontend test output](frontend-suite.log) | Local Node tests and lint |
+| [Frontend test output](frontend-suite.txt) | Local Node tests and lint |
 | [Backend test outcome](backend-suite.txt) | Local pytest result with machine path excluded |
 | [Recovery benchmark output](recovery-benchmark.csv) | Four synthetic PostgreSQL archive cases over three runs on the audited AWS host |
 

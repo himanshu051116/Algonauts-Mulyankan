@@ -1,0 +1,27 @@
+
+> mulyankan-next@0.8.0 test
+> node --test scripts/quality/test-evaluation-adapter.mjs scripts/quality/test-adapter-recheck.mjs
+
+✔ pending workspace approval does not promise email and supports a status recheck (233.6057ms)
+✔ API proxy preserves the incoming host port for slash redirects (2.2662ms)
+✔ unknown rule status must block the screening display (2.5309ms)
+✔ missing rule results cannot display a passed screening (0.5016ms)
+✔ control: unresolved rule status blocks screening (0.4356ms)
+✔ canonical corrected facts retain units and page provenance (0.666ms)
+✔ production build refuses an implicit API destination (873.3113ms)
+✔ criterion coverage is 20/23, not weighted sufficiency (8.7154ms)
+✔ missing inventories and sentence counts are unknown, not zero or guessed (0.9178ms)
+✔ recorded zero and nonzero inventories survive adaptation (2.7859ms)
+✔ high bootstrap score never turns into approval or a funding band (0.9638ms)
+✔ source provenance and rejected evidence survive adaptation (3.5491ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1731.9414
+
+> mulyankan-next@0.8.0 lint
+> eslint src --max-warnings=0
