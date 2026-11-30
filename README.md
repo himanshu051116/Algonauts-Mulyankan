@@ -13,7 +13,12 @@ Mulyankan combines deterministic eligibility rules, document extraction, criteri
 |---|---|---|
 | 23 criteria · 6 categories · 100 marks | Withhold unsupported scores | 12/12 correct synthetic recovery verdicts |
 
-## AWS architecture improvement
+## Current hackathon — Let the Agent Review You (AWS)
+
+**November–December 2026 | Agent-led Well-Architected Review → implemented reliability improvement → measured results.**
+
+This entry builds on the existing Mulyankan application. Earlier HackMatrix materials are preserved as [project history](docs/HISTORICAL_MATERIALS.md), not as evidence of work newly performed for the AWS event.
+
 
 The AWS Agent Toolkit Well-Architected Review documented 261 practices assessed, not 261 practices passed. For REL09-BP04, an isolated PostgreSQL rehearsal improved correct synthetic recovery verdicts from 6/12 to 12/12 and rejected all nine invalid inputs. These are controlled recovery results, not AI accuracy or a production disaster-recovery guarantee.
 
@@ -22,12 +27,12 @@ The AWS Agent Toolkit Well-Architected Review documented 261 practices assessed,
 - [Pinned, CI-tested recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/6692ef7c04633c5754b8cbbe3898b9056fb7310a)
 - [Submission narrative](docs/aws-hackathon/SUBMISSION_WRITEUP.md)
 
-**Release status:** application source version 0.8.0; AWS public landing-page integration V8.1 is separately archived. Exact deployed source parity remains unverified. The public site requires an approved account for the proposal workspace. The older prototype video is not the dedicated hackathon recording.
+**Submission status:** technical write-up, review evidence and recovery benchmark are available. The dedicated public video and Builder Center receipt are not confirmed. A source release draft exists; exact AWS deployment parity remains unverified. The proposal workspace requires an approved account.
 
 <div align="center">
-  <img src="docs/assets/screenshots/scrutiny-dashboard.png" width="900" alt="Mulyankan scrutiny dashboard" />
+  <img src="docs/aws-hackathon/evidence/homepage-desktop.png" width="900" alt="Public AWS pilot homepage captured during the November 30 audit" />
   <br />
-  <sub><em>Captured dashboard from the earlier prototype walkthrough.</em></sub>
+  <sub><em>November 30 AWS audit capture; the public landing page was subsequently updated. See the live site for its current appearance.</em></sub>
 </div>
 
 ## At a glance
@@ -40,7 +45,7 @@ The AWS Agent Toolkit Well-Architected Review documented 261 practices assessed,
 | **Human authority** | Reviewers, experts and committees retain the institutional decision. |
 | **Traceability** | Criterion-level evidence, versioned proposals, review workflow and audit records. |
 | **Live AWS pilot** | [mulyankan.noip.at](https://mulyankan.noip.at/) |
-| **Earlier prototype walkthrough** | [Watch on YouTube](https://youtu.be/sQjZfEwkTu4) |
+| **AWS entry evidence** | [Review, implementation and benchmark](docs/aws-hackathon/README.md) |
 
 > **Decision support only.** Mulyankan is not an autonomous proposal selector. Its bundled model uses brochure-derived weak supervision, not historical institutional decisions. Read [what the model proves and does not prove](#ml-model-what-it-proves-and-what-it-does-not).
 
@@ -48,20 +53,19 @@ The AWS Agent Toolkit Well-Architected Review documented 261 practices assessed,
 
 ## Judge quick path
 
-The live homepage, infrastructure, and observed test results are documented in the [AWS audit package](docs/aws-hackathon/README.md). The screenshots and prototype walkthrough below document an earlier build.
+1. [Open the public AWS pilot](https://mulyankan.noip.at/) to understand the application and evidence-grounded workflow.
+2. [Read the Agent Toolkit review](docs/aws-hackathon/OFFICIAL_REVIEW.md) and [selected REL09-BP04 finding](docs/aws-hackathon/SELECTED_RECOMMENDATION.md).
+3. [Inspect before/after results](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md) and the [raw CSV](docs/aws-hackathon/evidence/recovery-benchmark.csv). The baseline is a reproduced catalog-only comparison, not historical production measurements.
+4. [Inspect and rerun the executable regression](scripts/backup/verify-postgres-recovery.sh), or open the [pinned tested source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a) and [recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197098).
+5. [Read the final technical narrative](docs/aws-hackathon/SUBMISSION_WRITEUP.md) and [submission checklist](docs/aws-hackathon/SUBMISSION_CHECKLIST.md). The dedicated before-and-after video link is still unconfirmed.
 
-```mermaid
-flowchart LR
-    S["1. Submission"] --> G["2. Document gate"]
-    G --> E["3. Evidence and advisory assessment"]
-    E --> H["4. Human expert review"]
-    H --> A["5. Committee action and audit trail"]
-```
+| Synthetic recovery metric | Before: catalog-only | After: restore + record digest |
+|---|---:|---:|
+| Invalid inputs accepted | 6/9 | 0/9 |
+| Correct verdicts | 6/12 (50%) | 12/12 (100%) |
+| Valid restore verification | Not measured | Median 235 ms |
 
-1. Watch the [prototype walkthrough](https://youtu.be/sQjZfEwkTu4) for the end-to-end workflow.
-2. Open the [AWS pilot](https://mulyankan.noip.at/) for the public overview and sign-in.
-3. Inspect the [evidence-backed assessment](#evidence-backed-advisory-assessment) and [abstention outcome](#abstention-when-evidence-is-insufficient), then read the [evaluation contract](EVALUATION_SYSTEM.md).
-4. Use the submission package below for the architecture, validation evidence, project documentation, presentation and CI checks.
+The results cover two synthetic proposals and 46 criterion outcomes across four cases repeated three times. They do not measure AI accuracy, whole-application recovery time or production RTO/RPO.
 
 ## Why this is not a black box
 
@@ -77,19 +81,21 @@ See [EVALUATION_SYSTEM.md](EVALUATION_SYSTEM.md) for the full scoring contract.
 
 ## Submission package
 
-| Review item | Where to inspect it |
+| Current AWS entry | Evidence |
 |---|---|
-| Live AWS pilot | [mulyankan.noip.at](https://mulyankan.noip.at/) |
-| AWS audit and submission materials | [docs/aws-hackathon](docs/aws-hackathon/README.md) |
-| Earlier prototype walkthrough | [YouTube demonstration](https://youtu.be/sQjZfEwkTu4) |
-| Evaluation and evidence contract | [EVALUATION_SYSTEM.md](EVALUATION_SYSTEM.md) |
-| Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Technical report | [docs/Mulyankan_Technical_Report.docx](docs/Mulyankan_Technical_Report.docx) |
-| HackMatrix 2026 project documentation | [docs/Mulyankan_HackMatrix_2026_Final.pdf](docs/Mulyankan_HackMatrix_2026_Final.pdf) |
-| HackMatrix 2026 presentation | [View as PDF](docs/Mulyankan_HackMatrix_2026_Final_Presentation.pdf) · [Download editable PPTX](docs/Mulyankan_HackMatrix_2026_Final_Presentation.pptx) |
-| Expert validation pilot | [docs/MULYANKAN_0.8_EXPERT_VALIDATION_SHADOW_PILOT.md](docs/MULYANKAN_0.8_EXPERT_VALIDATION_SHADOW_PILOT.md) |
-| Older demo deployment configuration | [docs/FREE_DEMO_DEPLOYMENT.md](docs/FREE_DEMO_DEPLOYMENT.md) |
-| Automated quality checks | [.github/workflows/quality.yml](.github/workflows/quality.yml) |
+| Event | [Let the Agent Review You — official page](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you) |
+| Entry guide | [AWS hackathon evidence index](docs/aws-hackathon/README.md) |
+| Written summary | [Submission write-up](docs/aws-hackathon/SUBMISSION_WRITEUP.md) |
+| Architecture | [Observed AWS deployment](docs/aws-hackathon/AWS_ARCHITECTURE.md) |
+| Official review | [Agent Toolkit review summary](docs/aws-hackathon/OFFICIAL_REVIEW.md) |
+| Improvement | [Selected finding](docs/aws-hackathon/SELECTED_RECOMMENDATION.md) · [Implementation](docs/aws-hackathon/IMPLEMENTATION_DETAILS.md) |
+| Benchmark | [Protocol and results](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md) · [Raw CSV](docs/aws-hackathon/evidence/recovery-benchmark.csv) |
+| Reproduce | [Recovery script](scripts/backup/verify-postgres-recovery.sh) · [Pinned source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a) |
+| Verification | [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197136) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197098) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197020) |
+| Video | [2:50 recording script](docs/aws-hackathon/VIDEO_SCRIPT.md); public recording not confirmed |
+| Readiness | [Limitations](docs/aws-hackathon/FINAL_READINESS_REPORT.md) · [Checklist](docs/aws-hackathon/SUBMISSION_CHECKLIST.md) |
+
+The [engineering documentation index](docs/README.md) covers the product and its development. Prior event reports and presentations are listed separately in [historical materials](docs/HISTORICAL_MATERIALS.md).
 
 ## What we built
 
@@ -126,9 +132,9 @@ The corresponding implementation lives mainly in `src/features/proposals/`, `src
 
 [`data/fixtures/valid-proposal.md`](data/fixtures/valid-proposal.md) is a deliberately synthetic proposal used by the extraction and validation tests. It gives reviewers a small, inspectable input example without publishing private proposal data.
 
-## See it in action
+## Earlier product walkthrough
 
-The prototype captures below show evidence-supported advice and abstention.
+These screenshots illustrate the pre-existing product workflow, not the current AWS hackathon recovery experiment. The [historical walkthrough](https://youtu.be/sQjZfEwkTu4) is retained for context; it is not the required AWS before-and-after video.
 
 ### Evidence-backed advisory assessment
 
@@ -347,11 +353,11 @@ If you want to go deeper after reading the code:
 - [Phased development report](docs/PHASED_DEVELOPMENT_REPORT.md)
 - [Release changelog](CHANGELOG_MULYANKAN_REBUILD.md)
 - [0.8.0 verification report](docs/VERIFICATION_REPORT_0.8.0.md)
-- [Technical report](docs/Mulyankan_Technical_Report.docx)
+- [Historical project reports and presentations](docs/HISTORICAL_MATERIALS.md)
 
 ## Team Algonauts
 
-Mulyankan is the hackathon project of **Team Algonauts**. The repository contains the application code, evaluation rules, model artifacts, tests and technical notes used for the submitted build.
+Mulyankan is developed by **Team Algonauts**. The current AWS hackathon entry builds on the pre-existing research-scrutiny application. The new contribution is the documented agent-led review and reproducible recovery verification; the earlier application development and HackMatrix artifacts retain their original provenance.
 
 ## Application source version
 
