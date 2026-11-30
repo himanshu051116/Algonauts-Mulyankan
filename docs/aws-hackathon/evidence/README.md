@@ -22,3 +22,5 @@ The original Agent Toolkit rows are retained in the local review ledger. See the
 The later source snapshot [45ac4e0](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a) passed [repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197136), [synthetic recovery](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197098) and [credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197020). These CI results are separate from the November 30 AWS probes. They do not establish current live source parity, actual institutional validation or a complete production backup recovery.
 
 [CI reproduction methodology and job link](CI_RECOVERY_REPRODUCTION.md). The original full agent ledger was not available during this final verification and has not been reconstructed or claimed to be attached.
+
+The [V8.1 installer provenance record](../frontend-snapshot/installer-provenance.json) confirms the archived installer matches the original AWS release object. This does not establish current container or deployed filesystem parity.

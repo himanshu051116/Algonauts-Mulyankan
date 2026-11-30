@@ -13,7 +13,7 @@ This addendum distinguishes fresh verification from earlier audit observations. 
 | Finding status | [Partially remediated](SELECTED_RECOMMENDATION.md), not fully resolved |
 | EC2 status | Read-only DescribeInstanceStatus returned running, instance status ok, system status ok |
 | Homepage and HTTP readiness | Retrieval unavailable during final check; November 30 audit results remain historical evidence |
-| Source provenance | Historical tree hashes available; exact current running source not verified |
+| Source provenance | Historical tree hashes available; original V8.1 installer now matches the repository archive byte-for-byte. Exact current running source not verified; see [installer verification](frontend-snapshot/installer-provenance.json). |
 | Release | v0.8.0 draft verified at earlier commit a2d73a87d11de268a13e68dc67ca9b94e0ae833e; public release not published at time of check |
 
 ## Judge-facing links
