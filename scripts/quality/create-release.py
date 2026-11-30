@@ -25,10 +25,13 @@ ALLOWED_TOP_LEVEL_DIR_NAMES = {
 }
 ALLOWED_TOP_LEVEL_FILE_NAMES = {
     ".dockerignore",
+    ".editorconfig",
     ".env.example",
     ".gitignore",
     ".npmrc",
     "BUGFIX_REPORT.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
     "CHANGELOG_MULYANKAN_REBUILD.md",
     "EVALUATION_SYSTEM.md",
     "README.md",
@@ -72,6 +75,10 @@ EXCLUDED_FILE_NAMES = {
 EXCLUDED_SUFFIXES = {
     ".db",
     ".dump",
+    ".key",
+    ".p12",
+    ".pfx",
+    ".pem",
     ".log",
     ".pyc",
     ".pyo",
@@ -102,6 +109,9 @@ TEXT_SUFFIXES = {
     ".yml",
 }
 SECRET_PATTERNS = {
+    "AWS access key identifier": re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
+    "GitHub token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\b"),
+    "AWS presigned signature": re.compile(r"X-Amz-Signature=[a-fA-F0-9]{64}\b"),
     "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "OpenAI-style key": re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{24,}\b"),
     "Supabase secret key": re.compile(r"\bsb_secret_[A-Za-z0-9_-]{20,}\b"),

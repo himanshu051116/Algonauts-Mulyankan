@@ -17,7 +17,6 @@ exclude = [
 ]
 
 plugins = [
-  "sqlalchemy.ext.mypy.plugin",
   "pydantic.mypy",
 ]
 

@@ -9,10 +9,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend:
     name: Backend quality, tests, and release integrity
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     env:
       DATABASE_URL: sqlite+aiosqlite:///./test.db
       JWT_SECRET: test-secret-not-for-production
@@ -26,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -66,13 +73,24 @@ jobs:
           python scripts/quality/create-release.py --source . --output-dir /tmp/mulyankan-release
           python scripts/quality/verify-release.py --release-dir /tmp/mulyankan-release
 
+      - name: Retain verified source package and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-source-${{ github.sha }}
+          path: /tmp/mulyankan-release/mulyankan-*-source.zip*
+          if-no-files-found: error
+          retention-days: 14
+
   frontend:
     name: Frontend lint, build, and dependency audit
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node
         uses: actions/setup-node@v4

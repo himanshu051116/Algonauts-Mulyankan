@@ -15,7 +15,7 @@ SKIP_PREFIXES = ("http://", "https://", "mailto:", "#", "data:")
 
 
 def markdown_files() -> list[Path]:
-    files = [ROOT / "README.md", ROOT / "EVALUATION_SYSTEM.md", ROOT / "CHANGELOG_MULYANKAN_REBUILD.md", ROOT / "BUGFIX_REPORT.md"]
+    files = [ROOT / "README.md", ROOT / "EVALUATION_SYSTEM.md", ROOT / "CHANGELOG_MULYANKAN_REBUILD.md", ROOT / "BUGFIX_REPORT.md", ROOT / "CONTRIBUTING.md", ROOT / "SECURITY.md"]
     files.extend(sorted((ROOT / "docs").rglob("*.md")))
     return [path for path in files if path.exists()]
 
