@@ -1,0 +1,8 @@
+Mulyankan live browser smoke check, 30 November 2026, IST
+Host: https://mulyankan.noip.at/
+Owner completed login. The workspace reported Administrator.
+Reload retained the workspace session and role.
+The governed Coal R&D form exposed six mandatory document slots.
+The synthetic title and summary were entered. The browser upload gate denied authority for the file attachment. No package was sealed and no server-side upload was verified.
+Sign-out returned to the public page with Sign in to Mulyankan and no workspace present.
+Account identifiers, authentication material and production submissions excluded.

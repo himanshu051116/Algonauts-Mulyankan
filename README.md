@@ -2,14 +2,16 @@
 
 [![Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml/badge.svg)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/quality.yml)
 
-**AI-assisted research proposal evaluation with evidence a reviewer can actually inspect.**
+**Evidence-grounded preliminary scrutiny for coal research and development proposals.**
+
+The current pilot runs on AWS in Sydney. The public overview is available before sign-in. The proposal workspace requires an approved account. [Open the AWS pilot](https://mulyankan.noip.at/)
+
+For **Let the Agent Review You**, start with the [AWS submission package](docs/aws-hackathon/README.md), [running architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md), and [readiness report](docs/aws-hackathon/FINAL_READINESS_REPORT.md). The public source history and running AWS release differ. The package records the deployment provenance and review status.
 
 <div align="center">
-  <a href="https://mulyankan-seven.vercel.app/">
-    <img src="docs/assets/screenshots/scrutiny-dashboard.png" width="900" alt="Mulyankan scrutiny dashboard" />
-  </a>
+  <img src="docs/assets/screenshots/scrutiny-dashboard.png" width="900" alt="Mulyankan scrutiny dashboard" />
   <br />
-  <sub><em>Explore the hosted browser client, then follow the evidence trail behind each advisory assessment.</em></sub>
+  <sub><em>Captured dashboard from the earlier prototype walkthrough.</em></sub>
 </div>
 
 ## At a glance
@@ -21,8 +23,8 @@
 | **Evidence policy** | Hard eligibility rules and evidence gates run before advisory ML. |
 | **Human authority** | Reviewers, experts and committees retain the institutional decision. |
 | **Traceability** | Criterion-level evidence, versioned proposals, review workflow and audit records. |
-| **Live browser preview** | [mulyankan-seven.vercel.app](https://mulyankan-seven.vercel.app/) |
-| **Prototype walkthrough** | [Watch on YouTube](https://youtu.be/sQjZfEwkTu4) |
+| **Live AWS pilot** | [mulyankan.noip.at](https://mulyankan.noip.at/) |
+| **Earlier prototype walkthrough** | [Watch on YouTube](https://youtu.be/sQjZfEwkTu4) |
 
 > **Decision support only.** Mulyankan is not an autonomous proposal selector. Its bundled model uses brochure-derived weak supervision, not historical institutional decisions. Read [what the model proves and does not prove](#ml-model-what-it-proves-and-what-it-does-not).
 
@@ -30,9 +32,7 @@
 
 ## Judge quick path
 
-> **What you can verify now:** the [prototype walkthrough](https://youtu.be/sQjZfEwkTu4), the [hosted browser preview](https://mulyankan-seven.vercel.app/), captured evidence and abstention outcomes below, and the versioned evaluation and validation documentation.
-
-> **Hosted-preview status:** Vercel serves the public browser client. The complete sign-in, upload and evaluation flow requires separately configured API, database, storage and queue services; see [the free demo deployment guide](docs/FREE_DEMO_DEPLOYMENT.md).
+The live homepage, infrastructure, and observed test results are documented in the [AWS audit package](docs/aws-hackathon/README.md). The screenshots and prototype walkthrough below document an earlier build.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 1. Watch the [prototype walkthrough](https://youtu.be/sQjZfEwkTu4) for the end-to-end workflow.
-2. Open the [browser preview](https://mulyankan-seven.vercel.app/) for the reviewer-facing interface.
+2. Open the [AWS pilot](https://mulyankan.noip.at/) for the public overview and sign-in.
 3. Inspect the [evidence-backed assessment](#evidence-backed-advisory-assessment) and [abstention outcome](#abstention-when-evidence-is-insufficient), then read the [evaluation contract](EVALUATION_SYSTEM.md).
 4. Use the submission package below for the architecture, validation evidence, project documentation, presentation and CI checks.
 
@@ -63,15 +63,16 @@ See [EVALUATION_SYSTEM.md](EVALUATION_SYSTEM.md) for the full scoring contract.
 
 | Review item | Where to inspect it |
 |---|---|
-| Hosted browser client | [mulyankan-seven.vercel.app](https://mulyankan-seven.vercel.app/) |
-| Prototype walkthrough | [YouTube demonstration](https://youtu.be/sQjZfEwkTu4) |
+| Live AWS pilot | [mulyankan.noip.at](https://mulyankan.noip.at/) |
+| AWS audit and submission materials | [docs/aws-hackathon](docs/aws-hackathon/README.md) |
+| Earlier prototype walkthrough | [YouTube demonstration](https://youtu.be/sQjZfEwkTu4) |
 | Evaluation and evidence contract | [EVALUATION_SYSTEM.md](EVALUATION_SYSTEM.md) |
 | Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Technical report | [docs/Mulyankan_Technical_Report.docx](docs/Mulyankan_Technical_Report.docx) |
 | HackMatrix 2026 project documentation | [docs/Mulyankan_HackMatrix_2026_Final.pdf](docs/Mulyankan_HackMatrix_2026_Final.pdf) |
 | HackMatrix 2026 presentation | [View as PDF](docs/Mulyankan_HackMatrix_2026_Final_Presentation.pdf) · [Download editable PPTX](docs/Mulyankan_HackMatrix_2026_Final_Presentation.pptx) |
 | Expert validation pilot | [docs/MULYANKAN_0.8_EXPERT_VALIDATION_SHADOW_PILOT.md](docs/MULYANKAN_0.8_EXPERT_VALIDATION_SHADOW_PILOT.md) |
-| Deployment configuration | [docs/FREE_DEMO_DEPLOYMENT.md](docs/FREE_DEMO_DEPLOYMENT.md) |
+| Older demo deployment configuration | [docs/FREE_DEMO_DEPLOYMENT.md](docs/FREE_DEMO_DEPLOYMENT.md) |
 | Automated quality checks | [.github/workflows/quality.yml](.github/workflows/quality.yml) |
 
 ## What we built
@@ -111,7 +112,7 @@ The corresponding implementation lives mainly in `src/features/proposals/`, `src
 
 ## See it in action
 
-The linked dashboard at the top provides the portfolio view. The captured outcomes below show the two review-critical states: evidence-supported advice and abstention.
+The prototype captures below show evidence-supported advice and abstention.
 
 ### Evidence-backed advisory assessment
 
@@ -156,7 +157,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - **Object storage:** MinIO / S3-compatible storage
 - **Document processing:** PDF/DOCX/TXT extraction with OCR fallback
 - **ML:** NumPy/scikit-learn criterion classifiers with hash-verified, pickle-free artifacts
-- **Deployment:** Docker Compose locally, Vercel frontend and a free Render demo blueprint
+- **Deployment:** Docker Compose locally and on AWS EC2, with Caddy and private S3 for the current pilot
 - **Checks:** Pytest, Ruff, Mypy, ESLint, TypeScript build, release verification
 
 ## Run locally
@@ -244,6 +245,10 @@ pytest -q
 ```
 
 For a code-oriented tour of the important files, see [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md).
+
+## License
+
+No repository license has been declared. Contact the project owner for reuse permissions.
 
 ## ML model: what it proves and what it does not
 
