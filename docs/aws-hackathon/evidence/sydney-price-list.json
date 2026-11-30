@@ -1,0 +1,14 @@
+[
+  {
+    "Resource": "EC2 t3.small Linux shared on-demand",
+    "Unit": "Hrs",
+    "USD": "0.0264000000",
+    "Effective": "2026-11-01T00:00:00Z"
+  },
+  {
+    "Resource": "EBS gp3 storage",
+    "Unit": "GB-Mo",
+    "USD": "0.0960000000",
+    "Effective": "2026-11-01T00:00:00Z"
+  }
+]

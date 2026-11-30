@@ -66,4 +66,14 @@ CloudWatch returned 24 hourly CPU datapoints. Their hourly averages averaged 4.1
 
 A separate 24-hour CloudWatch CPU-credit check returned 24 hourly datapoints with an observed balance of 389.98 to 576.0. This describes the sampled period. Peak intake and queue capacity remain unmeasured. [CPU credit summary](evidence/cpu-credit-24h.json)
 
-The November Cost Explorer query was available. It reports estimated account-level net unblended costs across services, which may include discounts or credits. No workload-specific gross monthly run rate or eligibility guarantee was established. The architecture has no dedicated load balancer, NAT gateway, or managed RDS cluster in the observed stack.
+The November Cost Explorer query returned estimated account-level net unblended costs across services. The audit did not establish the pilot's billed amount, account credits or Free Tier eligibility. The observed stack has no dedicated load balancer, NAT gateway or managed RDS cluster.
+
+At Sydney public list prices checked on 30 November 2026, the three fixed baseline items total **about USD 25.99 for a 730-hour month** before credits or tax. This is a model of the observed footprint. S3 storage and requests, internet egress, surplus CPU credits, other account resources and any identity subscription are additional variables.
+
+| Resource | Assumption | Monthly list-price estimate |
+| --- | --- | ---: |
+| EC2 `t3.small`, Linux shared On-Demand | 730 hours at USD 0.0264 per hour | USD 19.27 |
+| EBS gp3 | 32 provisioned storage units at USD 0.096 per GB-month | USD 3.07 |
+| Public IPv4 address | One address for 730 hours at USD 0.005 per hour | USD 3.65 |
+
+[Sydney AWS Price List response](evidence/sydney-price-list.json) · [AWS public IPv4 pricing](https://aws.amazon.com/vpc/pricing/#Public_IPv4_Address) · [AWS EBS pricing](https://aws.amazon.com/ebs/pricing/)
