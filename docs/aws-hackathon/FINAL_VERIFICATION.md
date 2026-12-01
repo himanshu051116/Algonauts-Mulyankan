@@ -26,3 +26,9 @@ This addendum distinguishes fresh verification from earlier audit observations. 
 - [Official event](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you?tab=your-project)
 
 No AWS production mutation, release publication, or portal submission was performed in this verification. A failed external fetch is not evidence of an outage. The primary agent artifact must be recovered from the original review workspace and redacted before any publication; never recreate a transcript and label it original. Do not publish sensitive account data, proposal files or credentials.
+
+## Judge-facing overview update
+
+The [AWS evidence graphic](../assets/screenshots/aws-evidence-overview.svg) presents the documented review coverage, observed architecture, and original AWS synthetic benchmark. It intentionally excludes invented dashboard counts, category weights and model performance claims. The original prototype artwork remains in the [historical materials index](../HISTORICAL_MATERIALS.md).
+
+The project owner's accessible email records contain event registration and an event-ending notification listing November 30, 2026, 11:59 PM PST (December 1, 1:29 PM IST). This is timeline evidence only; the earlier recorded rules cutoff is not resolved, and no submission receipt was retrieved. A narration script and subtitle file were located, not a public playback URL. The original agent ledger is still unavailable. The v0.8.0 release remains a draft; no public release or authenticated submission was performed in this update.

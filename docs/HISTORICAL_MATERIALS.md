@@ -8,6 +8,7 @@ These original files predate the current AWS **Let the Agent Review You** submis
 | HackMatrix presentation | [Original PDF](Mulyankan_HackMatrix_2026_Final_Presentation.pdf) · [Original editable PPTX](Mulyankan_HackMatrix_2026_Final_Presentation.pptx) |
 | Project technical report | [Original DOCX](Mulyankan_Technical_Report.docx) |
 | Earlier prototype walkthrough | [Historical YouTube video](https://youtu.be/sQjZfEwkTu4) |
+| Illustrative prototype artwork | [Original project infographic](assets/screenshots/project-overview.webp) (unverified dashboard counts, scores and category weights) |
 | Earlier screenshot examples | [Dashboard](assets/screenshots/scrutiny-dashboard.png) · [Advisory assessment](assets/screenshots/advisory-assessment.png) · [Abstention](assets/screenshots/evidence-insufficient-assessment.png) |
 | Development provenance | [Repository activity record](DEVELOPMENT_TIMELINE.md) · [Phased development](PHASED_DEVELOPMENT_REPORT.md) |
 

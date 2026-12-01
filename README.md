@@ -10,11 +10,9 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 
 [Live application](https://mulyankan.noip.at/) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
 
-**Illustrative project overview (not a live screenshot or measured application results).**
+![Mulyankan AWS hackathon — evaluation workflow, observed architecture, REL09-BP04 and synthetic recovery benchmark](docs/assets/screenshots/aws-evidence-overview.svg)
 
-![Mulyankan project overview — AI-assisted evaluation, framework, architecture and application modules](docs/assets/screenshots/project-overview.webp)
-
-*Illustrative prototype artwork — dashboard counts, scores, category weights and the pictured technology stack are not verified current measurements. The authoritative details are in our [evaluation contract](EVALUATION_SYSTEM.md), [AWS architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) and [recovery benchmark](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
+*Architecture and measured recovery results from the November 30 audit. The graphic is a technical illustration, not a live screenshot. [Review summary](docs/aws-hackathon/OFFICIAL_REVIEW.md) · [Benchmark](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
 
 ## Why I built Mulyankan
 
@@ -54,8 +52,8 @@ The AWS test used two synthetic proposals and 46 criterion outcomes, with four c
 | Written entry | [Our submission write-up](docs/aws-hackathon/SUBMISSION_WRITEUP.md) |
 | AWS workload | [Architecture and deployment](docs/aws-hackathon/AWS_ARCHITECTURE.md) |
 | Implementation | [Recovery script](scripts/backup/verify-postgres-recovery.sh) |
-| Tested code | [Pinned source revision](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/0442cbca216a693dcfc7683f04e00cdd296b9485) |
-| Verified source checks | [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563883) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563913) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546564166) |
+| Tested code | [Pinned source revision](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/89bc68310ddc3fd77bc8cc9733ef1c36973c8f8e) |
+| Verified source checks | [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051139) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051063) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051147) |
 | Demo | [Recording script](docs/aws-hackathon/VIDEO_SCRIPT.md); dedicated public video link unconfirmed |
 | Submission readiness | [Final verification record](docs/aws-hackathon/FINAL_VERIFICATION.md) |
 
