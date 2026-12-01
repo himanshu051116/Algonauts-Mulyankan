@@ -1,61 +1,60 @@
 # Mulyankan — From evidence-grounded research scrutiny to verified cloud recovery
 
-## Problem and solution
+**Team Algonauts | AWS Let the Agent Review You**
 
-Mulyankan is an independent AWS-hosted pilot for preliminary scrutiny of coal R&D proposals. Applicants submit a document package; hard eligibility rules and evidence contracts precede advisory ML. Reviewers inspect supporting passages and unresolved criteria across a 23-criterion, six-category, 100-point framework. Humans retain final decision authority. The packaged model is weakly supervised from brochure-derived examples; agreement with real institutional decisions has not been established.
+## What we built and why
 
-## Current-event contribution
+I started working on Mulyankan because research proposal evaluation involves much more than assigning a score. Reviewers have to inspect different documents, eligibility conditions, technical details and financial claims. A score is useful only when its reasoning and supporting evidence can be understood.
 
-The research-scrutiny product predates this event. This submission concerns the AWS-hosted workload, the agent-led Well-Architected Review, the selected REL09-BP04 improvement and the measured recovery regression. [Earlier project materials](../HISTORICAL_MATERIALS.md) are historical context only.
+Our team built an AI-assisted preliminary scrutiny platform for coal R&D proposals. Mulyankan checks eligibility, extracts document evidence and applies a 23-criterion, six-category, 100-point framework. It can withhold unsupported scores, and final decisions remain with authorised reviewers. The model uses brochure-derived weak supervision; agreement with actual institutional decisions has not been established.
 
-## Architecture
+## What I focused on for the AWS hackathon
 
-The pilot runs on EC2 in Sydney with Caddy HTTPS, a React frontend, FastAPI, PostgreSQL, Redis and an ARQ evaluation worker. Private S3 stores proposal files; Supabase provides identity and Systems Manager supports administration. PostgreSQL contains application state, proposal versions, criterion outcomes and review records. [Architecture and provenance](AWS_ARCHITECTURE.md) · [Public pilot](https://mulyankan.noip.at/).
+Mulyankan already existed before this event. For this hackathon, I wanted to use an agent to review the cloud architecture and identify a specific weakness we could address and measure.
 
-## Agent-led review
+The pilot runs on EC2 in Sydney with Caddy HTTPS, React, FastAPI, PostgreSQL, Redis and an ARQ worker. Private S3 stores proposal documents, Supabase provides identity and Systems Manager supports administration. PostgreSQL holds proposal versions, criterion outcomes and review records, which makes the integrity of recovered records important.
 
-Codex used the AWS-owned Agent Toolkit Well-Architected Review skill, version 5 at revision `a2ba262c1a05b69c0bc3c77ccd86b10f083079d0`. The documented review assessed 261 practices across six workload pillars and Cloud Foundations. Coverage does not mean that every practice was satisfied. Ten sampled source citations matched the official documentation; the original ledger is retained separately from the public summary. See [review summary](OFFICIAL_REVIEW.md).
+[Live pilot](https://mulyankan.noip.at/) · [Observed AWS architecture](AWS_ARCHITECTURE.md) · [Previous project materials](../HISTORICAL_MATERIALS.md)
 
-## Selected recommendation and implementation
+## What the agent found
 
-The review identified REL09-BP04 (periodic recovery to verify backup integrity) as a Reliability gap: the pilot lacked a verified restore routine. A readable archive catalog alone cannot establish correct recovered application records. We implemented an isolated PostgreSQL recovery rehearsal and a repeatable CI regression workflow. The test restores into an empty database and compares a SHA-256 digest of ordered synthetic records, without production credentials, data mounts or network access.
+We used Codex with the AWS-owned Agent Toolkit Well-Architected Review skill, version 5 at revision `a2ba262c1a05b69c0bc3c77ccd86b10f083079d0`. The documented review assessed 261 practices across six workload pillars and Cloud Foundations. Ten sampled source citations matched the official documentation. Assessment coverage does not mean that every practice was satisfied; the public summary is not the original review ledger.
 
-- [Selected recommendation](SELECTED_RECOMMENDATION.md)
-- [Implementation and acceptance criteria](IMPLEMENTATION_DETAILS.md)
-- [Executable test](../../scripts/backup/verify-postgres-recovery.sh)
-- [CI workflow](../../.github/workflows/postgres-recovery.yml)
+One finding stood out: **REL09-BP04 — perform periodic recovery to verify backup integrity**. The pilot did not have a verified restore routine. A backup catalogue might be readable even when the archive cannot restore the correct records.
 
-## Measured before and after
+[Review summary](OFFICIAL_REVIEW.md) · [Selected finding](SELECTED_RECOMMENDATION.md)
 
-On November 30, 2026, the same PostgreSQL 16 image as the workload was used for isolated AWS synthetic trials. Four input cases (valid, wrong-content, truncated and missing) were repeated three times. The reproduced comparison baseline was `pg_restore --list`, not a historical production recovery process.
+## What we implemented
 
-| Metric | Catalog-only baseline | Restore and record-digest verification |
+We added a PostgreSQL recovery rehearsal that restores synthetic records into an empty database, queries them in a stable order and compares the recovered data with an expected SHA-256 digest. The temporary container has no production credentials, data mounts or network access. We also added a repeatable GitHub Actions workflow.
+
+[Implementation](IMPLEMENTATION_DETAILS.md) · [Recovery script](../../scripts/backup/verify-postgres-recovery.sh) · [CI workflow](../../.github/workflows/postgres-recovery.yml)
+
+## Before and after
+
+On November 30, 2026, the AWS rehearsal used the same PostgreSQL 16 image as the workload. We evaluated four cases — valid, wrong-content, truncated and missing — three times each, with two synthetic proposals and 46 criterion outcomes.
+
+| Metric | Catalogue-only baseline | Restore and record-digest verification |
 |---|---:|---:|
-| Invalid inputs incorrectly accepted | 6/9 | 0/9 |
+| Invalid inputs accepted | 6/9 | 0/9 |
 | Correct verdicts | 6/12 (50%) | 12/12 (100%) |
-| Valid-input restore verification duration | Not applicable | Median 235 ms (197–259 ms) |
+| Valid restore verification duration | Not applicable | Median 235 ms (197–259 ms) |
 
-The successful fixture contained two synthetic proposals and 46 criterion outcomes. Verification improved correct verdicts by 50 percentage points. The time measures the isolated restore-and-digest step, excluding whole-application recovery. This is not AI accuracy, a measured production RTO/RPO or proof of independent production backups.
+The comparison baseline was `pg_restore --list`, not an actual historical production recovery process. The new check improved correct verdicts by 50 percentage points in the tested cases. A separate CI run reproduced the same correctness result. Its timing is not directly comparable to the AWS experiment.
 
-[Benchmark protocol](BEFORE_AFTER_BENCHMARK.md) · [Raw AWS results](evidence/recovery-benchmark.csv) · [Independent CI reproduction](evidence/CI_RECOVERY_REPRODUCTION.md).
+[Benchmark protocol](BEFORE_AFTER_BENCHMARK.md) · [Original AWS CSV](evidence/recovery-benchmark.csv) · [Actual CI reproduction](evidence/CI_RECOVERY_REPRODUCTION.md)
 
-The later CI run reproduced the same 6/12 to 12/12 correctness result on its own runner. The post-change finding is classified as **partially remediated** based on the available evidence, not a new official agent review or a full production recovery claim.
+## What is verified, and what remains
 
-## Verification and limitations
+The original AWS audit checked HTTPS, readiness and rejection of unauthenticated requests. The reviewed local source passed 305 Python tests (3 skipped) and 12 frontend tests. Later repository quality, synthetic recovery and credential history checks passed on the pinned source snapshot below. Browser smoke tests use synthetic service responses.
 
-The audit verified public HTTPS, readiness and unauthenticated request rejection. The reviewed local source passed 305 Python tests (3 skipped) and 12 frontend tests. Full authenticated upload/evaluation and role-isolation checks remain incomplete. The recovery workflow is now on the default branch with push, pull-request and scheduled triggers. Later repository quality, recovery and credential history workflows passed on the pinned main snapshot. Browser smoke tests use synthetic service responses and are not proof of live applicant/reviewer authorization. Independent protected backups, recovery objectives and an authorised production recovery rehearsal remain future work.
+The finding is **partially remediated**. We demonstrated recovery verification for controlled fixtures, not complete production disaster recovery. Independent protected backups, recovery objectives, workload-scale restore testing and authorised live role-isolation tests remain necessary. The V8.1 installer archive matches the AWS release object, but exact currently running application source parity is not established. The measured 235 ms is not a production RTO.
 
-The V8.1 public frontend was built separately on AWS; exact deployed source parity with this repository and later landing edits are not verified. The public website is a demonstration, not a claim of government endorsement.
+## References
 
-## Submission references
+- [AWS hackathon evidence index](README.md)
+- [Pinned tested source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/85a0eee22e22bd4374df80e5e8cab3f4b615c452) · [Original tested recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/6692ef7c04633c5754b8cbbe3898b9056fb7310a)
+- [Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538662084) · [Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538662055) · [Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538661985)
+- [Final verification and outstanding items](FINAL_VERIFICATION.md)
 
-- [Hackathon evidence index](README.md)
-- [Pinned current repository source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a)
-- [Original CI-tested recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/6692ef7c04633c5754b8cbbe3898b9056fb7310a)
-- [Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197136) · [Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197098) · [Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46535197020)
-- A verified v0.8.0 source release draft was created at an earlier commit; public publication and deployed source parity are unconfirmed.
-- [Readiness and limitations](FINAL_READINESS_REPORT.md)
-- Dedicated before-and-after video: pending confirmed public link.
-- Builder Center receipt: not confirmed.
-
-This is the completed technical narrative for the entry, not confirmation that the event submission has been accepted.
+The verified v0.8.0 source release remains a draft at an earlier commit. The dedicated public before-and-after video and Builder Center submission receipt are not confirmed in this repository. Mulyankan is an independent pilot and does not claim government endorsement.
