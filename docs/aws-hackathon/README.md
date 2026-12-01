@@ -6,6 +6,8 @@ For this AWS hackathon, we reviewed our existing research-scrutiny application w
 
 [Live AWS pilot](https://mulyankan.noip.at/) · [Our written submission](SUBMISSION_WRITEUP.md) · [Official event](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you)
 
+![AWS architecture and measured recovery evidence](../assets/screenshots/aws-evidence-overview.svg)
+
 ## Review, implementation and results
 
 | Step | Evidence |
@@ -16,7 +18,7 @@ For this AWS hackathon, we reviewed our existing research-scrutiny application w
 | Inspect the fix | [Implementation details](IMPLEMENTATION_DETAILS.md) |
 | Compare outcomes | [AWS experiment](BEFORE_AFTER_BENCHMARK.md) · [Raw AWS results](evidence/recovery-benchmark.csv) |
 | Reproduce | [Recovery script](../../scripts/backup/verify-postgres-recovery.sh) · [CI reproduction](evidence/CI_RECOVERY_REPRODUCTION.md) |
-| Inspect later verification | [Pinned source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/0442cbca216a693dcfc7683f04e00cdd296b9485) · [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563883) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563913) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546564166) |
+| Inspect later verification | [Pinned source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/89bc68310ddc3fd77bc8cc9733ef1c36973c8f8e) · [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051139) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051063) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051147) |
 
 To reproduce the synthetic test, pull `postgres:16-alpine` and run `bash scripts/backup/verify-postgres-recovery.sh` from the repository root.
 
