@@ -12,23 +12,27 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Any, Awaitable, Callable, TypeAlias
+from datetime import datetime, timedelta, timezone
+from typing import Any, Awaitable, Callable, TypeAlias, cast
+from uuid import UUID
 
 import httpx
 import jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import (
     HTTPAuthorizationCredentials,
     HTTPBearer,
 )
 from jwt import PyJWTError
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.database import get_db
 from app.models.user import User, UserRole
 from app.services.audit import create_audit_event
+from app.services.guest_access import GUEST_DOMAIN, enforce_guest_request, reserve_guest_budget
 
 logger = logging.getLogger("mulyankan.auth")
 
@@ -124,7 +128,7 @@ def _email_verified(payload: JsonObject) -> bool:
     )
 
 
-def _validate_common_claims(payload: JsonObject) -> None:
+def _validate_common_claims(payload: JsonObject, *, allow_guest: bool = False) -> None:
     """Validate claims shared by Supabase and local JWTs."""
 
     subject = payload.get("sub")
@@ -143,6 +147,18 @@ def _validate_common_claims(payload: JsonObject) -> None:
             "bearer",
         }:
             raise _auth_error()
+
+    if payload.get("is_anonymous") is True:
+        if not allow_guest or not settings.auth_guest_enabled:
+            raise _auth_error()
+        try:
+            if str(UUID(subject)) != subject or payload.get("email"):
+                raise ValueError("Invalid anonymous identity")
+            if type(payload.get("exp")) is not int or type(payload.get("iat")) is not int:
+                raise ValueError("Missing anonymous token lifetime")
+        except (ValueError, TypeError) as exc:
+            raise _auth_error() from exc
+        return
 
     if not _email_verified(payload):
         raise HTTPException(
@@ -357,7 +373,7 @@ async def _validate_supabase_token(
             logger.warning("auth_failure: jwt_decode_error")
         raise _auth_error() from exc
 
-    _validate_common_claims(payload)
+    _validate_common_claims(payload, allow_guest=True)
 
     return payload
 
@@ -445,6 +461,10 @@ async def _get_or_create_user(
     )
     user = result.scalar_one_or_none()
 
+    if user_email and user_email.lower().endswith(GUEST_DOMAIN):
+        raise _auth_error()
+    if user is not None and user.email.lower().endswith(GUEST_DOMAIN):
+        raise _auth_error()
     if user is None and user_email:
         email_result = await db.execute(
             select(User).where(
@@ -505,6 +525,49 @@ async def _get_or_create_user(
     return user
 
 
+async def _get_or_create_guest(db: AsyncSession, user_id: str) -> User:
+    """Provision only an isolated applicant from a verified anonymous Supabase token."""
+    if not settings.auth_guest_enabled or not settings.guest_isolated_deployment:
+        raise _auth_error()
+    email = f"{user_id}{GUEST_DOMAIN}"
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+    if user is None:
+        await reserve_guest_budget("create", user_id, per_guest=1, global_limit=25)
+        try:
+            async with db.begin_nested():
+                user = User(
+                    id=user_id, email=email, role=UserRole.APPLICANT,
+                    is_active=True, is_verified=False, approval_status="guest",
+                    created_at=datetime.now(timezone.utc),
+                )
+                db.add(user)
+                await db.flush()
+            await create_audit_event(
+                db, event_type="guest.session_created", user=user,
+                resource_type="user", resource_id=user.id,
+            )
+            await db.commit()
+            await db.refresh(user)
+        except IntegrityError:
+            await db.rollback()
+            result = await db.execute(select(User).where(User.id == user_id))
+            user = result.scalar_one_or_none()
+    if (
+        user is None or user.email != email or user.role != UserRole.APPLICANT
+        or user.approval_status != "guest" or not user.is_active or user.is_verified
+        or user.created_at is None
+    ):
+        raise _auth_error()
+    created = user.created_at
+    if created.tzinfo is None:
+        created = created.replace(tzinfo=timezone.utc)
+    now = datetime.now(timezone.utc)
+    if created > now or now - created >= timedelta(hours=2):
+        raise HTTPException(status_code=403, detail="Guest session expired. Sign out to start a new session.")
+    return user
+
+
 async def get_authenticated_user(
     credentials: HTTPAuthorizationCredentials = Depends(
         security
@@ -527,6 +590,9 @@ async def get_authenticated_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token subject.",
         )
+
+    if payload.get("is_anonymous") is True:
+        return await _get_or_create_guest(db, raw_user_id)
 
     user_email = (
         raw_user_email
@@ -553,6 +619,7 @@ async def get_authenticated_user(
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: AsyncSession = Depends(get_db),
+    request: Request = cast(Request, None),
 ) -> User:
     """Return the verified and administratively active user.
 
@@ -561,6 +628,8 @@ async def get_current_user(
     """
 
     user = await get_authenticated_user(credentials=credentials, db=db)
+    if user.email.lower().endswith(GUEST_DOMAIN):
+        await enforce_guest_request(request, user.id)
     if not user.is_active:
         logger.info(
             "auth_failure: inactive_user uid=%s role=%s approval=%s",

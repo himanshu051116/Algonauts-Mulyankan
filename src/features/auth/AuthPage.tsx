@@ -31,6 +31,7 @@ function errorMessage(error: unknown) {
 }
 
 export function Auth({ callbackFailed = false }: { callbackFailed?: boolean }) {
+  const guestEnabled = import.meta.env.VITE_GUEST_ACCESS_ENABLED === "true";
   const [mode, setMode] = useState<AuthMode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -81,6 +82,20 @@ export function Auth({ callbackFailed = false }: { callbackFailed?: boolean }) {
       }
     } catch (authError) {
       setError(errorMessage(authError));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const enterGuest = async () => {
+    setLoading(true);
+    setError("");
+    setMessage("");
+    try {
+      const { error: guestError } = await supabase.auth.signInAnonymously();
+      if (guestError) throw guestError;
+    } catch (guestError) {
+      setError(errorMessage(guestError));
     } finally {
       setLoading(false);
     }
@@ -230,7 +245,14 @@ export function Auth({ callbackFailed = false }: { callbackFailed?: boolean }) {
                   : "Send reset link"}
             </button>
           </form>
-          {mode === "signin" && <a className="guest-entry-link" href="/demo">Explore interactive demo without signing in</a>}
+          {mode === "signin" && guestEnabled && (
+            <div className="guest-entry-link">
+              <button type="button" className="primary-button" disabled={loading} onClick={() => void enterGuest()}>
+                <ArrowRight size={18} /> Continue as Guest
+              </button>
+              <p>Use the actual applicant workspace for two hours. No email or password. Use only non-sensitive practice documents in this isolated environment.</p>
+            </div>
+          )}
           {mode === "forgot" ? (
             <button
               className="text-button"

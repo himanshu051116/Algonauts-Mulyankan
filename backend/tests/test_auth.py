@@ -202,3 +202,98 @@ async def test_inactive_user_is_rejected(monkeypatch):
         await auth.get_current_user(credentials=credentials, db=FakeDb())
 
     assert exc.value.status_code == 403
+
+
+@pytest.mark.asyncio
+async def test_anonymous_token_requires_explicit_opt_in(rsa_auth_material, monkeypatch):
+    import app.auth as auth
+
+    private_pem, jwk = rsa_auth_material
+
+    async def fetch_jwks():
+        return {"keys": [jwk]}
+
+    monkeypatch.setattr(auth, "_fetch_supabase_jwks", fetch_jwks)
+    monkeypatch.setattr(auth.settings, "auth_guest_enabled", False)
+    token = _token(
+        private_pem, sub="00000000-0000-4000-8000-000000000001",
+        is_anonymous=True, email="", email_verified=False,
+    )
+    with pytest.raises(HTTPException) as exc:
+        await auth._validate_supabase_token(token)
+    assert exc.value.status_code == 401
+
+    monkeypatch.setattr(auth.settings, "auth_guest_enabled", True)
+    payload = await auth._validate_supabase_token(token)
+    assert payload["is_anonymous"] is True
+    with pytest.raises(HTTPException):
+        auth._validate_common_claims(payload)
+
+
+def test_guest_configuration_fails_closed():
+    with pytest.raises(ValidationError):
+        Settings(auth_guest_enabled=True, guest_isolated_deployment=False)
+
+
+@pytest.mark.asyncio
+async def test_guest_does_not_inherit_existing_user(monkeypatch):
+    import app.auth as auth
+
+    monkeypatch.setattr(auth.settings, "auth_guest_enabled", True)
+    monkeypatch.setattr(auth.settings, "guest_isolated_deployment", True)
+    user = User(id="guest-id", email="admin@example.invalid", role=UserRole.ADMINISTRATOR)
+
+    class Result:
+        def scalar_one_or_none(self):
+            return user
+
+    class FakeDb:
+        async def execute(self, _statement):
+            return Result()
+
+    with pytest.raises(HTTPException):
+        await auth._get_or_create_guest(FakeDb(), user.id)
+
+
+@pytest.mark.asyncio
+async def test_guest_route_allowlist(monkeypatch):
+    from types import SimpleNamespace
+
+    import app.services.guest_access as policy
+
+    monkeypatch.setattr(policy.settings, "auth_guest_enabled", True)
+    monkeypatch.setattr(policy.settings, "guest_isolated_deployment", True)
+    calls = []
+
+    async def reserve(action, guest_id, **limits):
+        calls.append((action, guest_id, limits))
+
+    monkeypatch.setattr(policy, "reserve_guest_budget", reserve)
+
+    def request(method, path):
+        return SimpleNamespace(method=method, scope={"route": SimpleNamespace(path=path)})
+
+    await policy.enforce_guest_request(request("GET", "/api/v1/proposals/"), "guest")
+    await policy.enforce_guest_request(
+        request("POST", "/api/v1/proposals/{proposal_id}/submit"), "guest",
+    )
+    assert [item[0] for item in calls] == ["read", "evaluate"]
+    for method, path in [
+        ("GET", "/api/v1/admin/users"),
+        ("POST", "/api/v1/reviews/assignments"),
+        ("POST", "/api/v1/evaluations/{proposal_id}/rerun"),
+        ("POST", "/api/v1/governance/proposals/{proposal_id}/committee-decision"),
+        ("GET", "/api/v1/audit/events"),
+    ]:
+        with pytest.raises(HTTPException) as exc:
+            await policy.enforce_guest_request(request(method, path), "guest")
+        assert exc.value.status_code == 403
+
+
+    # Missing route metadata must fail closed before charging any quota.
+    for invalid_route in (None, 123, ""):
+        for method in ("GET", "POST"):
+            with pytest.raises(HTTPException) as exc:
+                await policy.enforce_guest_request(request(method, invalid_route), "guest")
+            assert exc.value.status_code == 403
+    assert [item[0] for item in calls] == ["read", "evaluate"]

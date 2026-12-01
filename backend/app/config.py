@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     supabase_jwks_cache_seconds: int = 300
     jwt_clock_skew_seconds: int = 60
     auth_allow_local_jwt: bool = False
+    auth_guest_enabled: bool = False
+    guest_isolated_deployment: bool = False
     local_jwt_issuer: str = "mulyankan-local-dev"
     local_jwt_audience: str = "mulyankan-dev"
     jwt_secret: str = "change-this-to-a-long-random-secret"
@@ -148,6 +150,18 @@ class Settings(BaseSettings):
     def validate_auth_safety(self) -> "Settings":
         if self.is_production and self.auth_allow_local_jwt:
             raise ValueError("AUTH_ALLOW_LOCAL_JWT cannot be enabled in production")
+        if self.auth_guest_enabled and (
+            not self.guest_isolated_deployment
+            or not self.supabase_url
+            or self.auth_allow_local_jwt
+            or not self.malware_scan_enabled
+            or self.max_file_size_mb > 5
+            or self.rate_limit_per_minute <= 0
+        ):
+            raise ValueError(
+                "Guest access requires a separately isolated deployment, Supabase, "
+                "malware scanning, files of at most 5 MB and API throttling"
+            )
         if self.max_file_size_mb <= 0:
             raise ValueError("MAX_FILE_SIZE_MB must be greater than zero")
         if self.rate_limit_per_minute < 0:

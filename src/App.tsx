@@ -408,6 +408,11 @@ function Workspace({ session }: { session: Session }) {
       onRefresh={() => void refresh()}
       onNavigate={setView}
     >
+      {session.user.is_anonymous && (
+        <div className="alert info workspace-alert" role="note">
+          Guest applicant · Real evaluation workflow in an isolated deployment. No official submissions or decisions. Use only non-sensitive practice documents. Session expires after two hours; daily limits apply.
+        </div>
+      )}
       {notice && (
         <div className="alert error workspace-alert" role="alert">
           <span>{notice}</span>
