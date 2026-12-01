@@ -60,6 +60,8 @@ async def enforce_guest_request(request: Request | None, guest_id: str) -> None:
     if not settings.auth_guest_enabled or not settings.guest_isolated_deployment or request is None:
         raise HTTPException(status_code=403, detail="Guest access unavailable")
     route = getattr(request.scope.get("route"), "path", None)
+    if not isinstance(route, str):
+        raise HTTPException(status_code=403, detail="Action unavailable for guests")
     if request.method == "GET" and route in READ_ROUTES:
         await reserve_guest_budget("read", guest_id, per_guest=300, global_limit=7500)
         return

@@ -288,3 +288,12 @@ async def test_guest_route_allowlist(monkeypatch):
         with pytest.raises(HTTPException) as exc:
             await policy.enforce_guest_request(request(method, path), "guest")
         assert exc.value.status_code == 403
+
+
+    # Missing route metadata must fail closed before charging any quota.
+    for invalid_route in (None, 123, ""):
+        for method in ("GET", "POST"):
+            with pytest.raises(HTTPException) as exc:
+                await policy.enforce_guest_request(request(method, invalid_route), "guest")
+            assert exc.value.status_code == 403
+    assert [item[0] for item in calls] == ["read", "evaluate"]
