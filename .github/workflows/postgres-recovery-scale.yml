@@ -1,0 +1,53 @@
+name: Scaled PostgreSQL recovery drills
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/backup/benchmark-postgres-recovery.py'
+      - '.github/workflows/postgres-recovery-scale.yml'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Dataset profile for the synthetic recovery drill
+        type: choice
+        options:
+          - full
+          - weekly
+        default: full
+  schedule:
+    - cron: '19 4 * * 3'
+    - cron: '43 4 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DRILL_PROFILE: ${{ (github.event_name == 'schedule' && github.event.schedule == '19 4 * * 3' && 'weekly') || inputs.profile || 'full' }}
+      POSTGRES_IMAGE: postgres:16-alpine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run isolated restore and verify each verdict
+        shell: bash
+        run: |
+          set -o pipefail
+          evidence="$RUNNER_TEMP/mulyankan-recovery-scale"
+          mkdir -p "$evidence"
+          {
+            docker pull "$POSTGRES_IMAGE" &&
+            python3 scripts/backup/benchmark-postgres-recovery.py \
+              --profile "$DRILL_PROFILE" --image "$POSTGRES_IMAGE" --output "$evidence"
+          } 2>&1 | tee "$evidence/run.log"
+      - name: Retain timings, results, and runner metadata
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-scale-${{ env.DRILL_PROFILE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mulyankan-recovery-scale/
+          if-no-files-found: warn
+          retention-days: 90

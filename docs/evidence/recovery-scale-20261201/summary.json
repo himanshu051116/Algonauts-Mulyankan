@@ -1,0 +1,121 @@
+{
+  "started_utc": "2026-12-01T05:01:41.282083+00:00",
+  "profile": "full",
+  "commit": "8ea45f2bfeb4e4ccbe9751b6d484b1836effcff7",
+  "github_run_id": "46579948751",
+  "docker_server_version": "28.0.4",
+  "runner_kernel": "7.0.0-1020-azure",
+  "runner_architecture": "x86_64",
+  "postgres_image_id": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635",
+  "postgres_image_repo_digests": [
+    "postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+  ],
+  "cpu_limit": 1,
+  "memory_limit_mib": 768,
+  "postgres_tmpfs_limit_mib": 384,
+  "repeats_per_case": 3,
+  "datasets": [
+    {
+      "proposals": 100,
+      "criterion_outcomes": 2300,
+      "postgres_version": "postgres (PostgreSQL) 16.16",
+      "expected_sha256": "a653c1660419cff329b82ecad34109394f8e0ef3f2843bf771dc972c4d602539",
+      "source_database_bytes": 8477719,
+      "valid_archive_bytes": 214392,
+      "container_peak_memory_bytes": 104845312,
+      "correct_verdicts": 12,
+      "invalid_inputs_detected": 9,
+      "invalid_inputs_accepted_by_catalog": 6,
+      "valid_trial_metrics": {
+        "restore_ms": {
+          "min": 56.224,
+          "median": 56.418,
+          "max": 56.778
+        },
+        "verification_ms": {
+          "min": 83.951,
+          "median": 84.455,
+          "max": 91.22
+        },
+        "restore_and_verification_ms": {
+          "min": 140.757,
+          "median": 140.898,
+          "max": 147.474
+        },
+        "container_cpu_ms": {
+          "min": 112.687,
+          "median": 113.306,
+          "max": 115.297
+        }
+      }
+    },
+    {
+      "proposals": 1000,
+      "criterion_outcomes": 23000,
+      "postgres_version": "postgres (PostgreSQL) 16.16",
+      "expected_sha256": "50366b8f16428490e031cca58a3167b5954e53ecb4cab52428c578fb54760ac4",
+      "source_database_bytes": 13343767,
+      "valid_archive_bytes": 2102749,
+      "container_peak_memory_bytes": 119545856,
+      "correct_verdicts": 12,
+      "invalid_inputs_detected": 9,
+      "invalid_inputs_accepted_by_catalog": 6,
+      "valid_trial_metrics": {
+        "restore_ms": {
+          "min": 83.187,
+          "median": 86.102,
+          "max": 86.51
+        },
+        "verification_ms": {
+          "min": 110.601,
+          "median": 110.79,
+          "max": 114.277
+        },
+        "restore_and_verification_ms": {
+          "min": 194.007,
+          "median": 197.142,
+          "max": 200.423
+        },
+        "container_cpu_ms": {
+          "min": 193.653,
+          "median": 195.208,
+          "max": 196.443
+        }
+      }
+    },
+    {
+      "proposals": 10000,
+      "criterion_outcomes": 230000,
+      "postgres_version": "postgres (PostgreSQL) 16.16",
+      "expected_sha256": "efa807adcbacb3e59388d0dd096c817d81440fd03a5491f5ed91ab7c17bedf3e",
+      "source_database_bytes": 62176279,
+      "valid_archive_bytes": 21024607,
+      "container_peak_memory_bytes": 271409152,
+      "correct_verdicts": 12,
+      "invalid_inputs_detected": 9,
+      "invalid_inputs_accepted_by_catalog": 6,
+      "valid_trial_metrics": {
+        "restore_ms": {
+          "min": 582.175,
+          "median": 589.212,
+          "max": 610.232
+        },
+        "verification_ms": {
+          "min": 382.921,
+          "median": 396.202,
+          "max": 437.231
+        },
+        "restore_and_verification_ms": {
+          "min": 985.449,
+          "median": 993.184,
+          "max": 1019.439
+        },
+        "container_cpu_ms": {
+          "min": 1018.113,
+          "median": 1021.154,
+          "max": 1029.675
+        }
+      }
+    }
+  ]
+}
