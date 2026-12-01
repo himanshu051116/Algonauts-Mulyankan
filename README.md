@@ -8,7 +8,7 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 [![Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml/badge.svg?branch=main)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml)
 [![Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/credential-history.yml/badge.svg?branch=main)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/credential-history.yml)
 
-[Watch our AWS hackathon demo](https://youtu.be/qs7p3W44f84) · [Live application](https://mulyankan.noip.at/) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
+[Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live application](https://mulyankan.noip.at/) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
 
 ![Mulyankan AWS hackathon — evaluation workflow, observed architecture, REL09-BP04 and synthetic recovery benchmark](docs/assets/screenshots/aws-evidence-overview.svg)
 
@@ -54,7 +54,7 @@ The AWS test used two synthetic proposals and 46 criterion outcomes, with four c
 | Implementation | [Recovery script](scripts/backup/verify-postgres-recovery.sh) |
 | Tested code | [Pinned source revision](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/89bc68310ddc3fd77bc8cc9733ef1c36973c8f8e) |
 | Verified source checks | [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051139) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051063) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46548051147) |
-| Demo | [Watch our AWS hackathon demo](https://youtu.be/qs7p3W44f84) · [Recording script](docs/aws-hackathon/VIDEO_SCRIPT.md) |
+| Demo | [Primary hackathon video (three-minute format)](https://youtu.be/FuXHGdqV3_o) · [Extended technical walkthrough (supplementary; longer than three minutes)](https://youtu.be/qs7p3W44f84) · [Recording script](docs/aws-hackathon/VIDEO_SCRIPT.md) |
 | Submission readiness | [Final verification record](docs/aws-hackathon/FINAL_VERIFICATION.md) |
 
 The application predates this event. The new AWS contribution is the agent-led review, recovery validation implementation and measured results. [Earlier HackMatrix materials](docs/HISTORICAL_MATERIALS.md) remain available as project history, not evidence of new work during this event.

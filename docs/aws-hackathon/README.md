@@ -4,7 +4,7 @@ For this AWS hackathon, we reviewed our existing research-scrutiny application w
 
 **261 practices assessed · REL09-BP04 · 6/12 to 12/12 correct synthetic recovery verdicts.**
 
-[Watch our AWS hackathon demo](https://youtu.be/qs7p3W44f84) · [Live AWS pilot](https://mulyankan.noip.at/) · [Our written submission](SUBMISSION_WRITEUP.md) · [Official event](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you)
+[Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live AWS pilot](https://mulyankan.noip.at/) · [Our written submission](SUBMISSION_WRITEUP.md) · [Official event](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you)
 
 ![AWS architecture and measured recovery evidence](../assets/screenshots/aws-evidence-overview.svg)
 
@@ -22,8 +22,13 @@ For this AWS hackathon, we reviewed our existing research-scrutiny application w
 
 To reproduce the synthetic test, pull `postgres:16-alpine` and run `bash scripts/backup/verify-postgres-recovery.sh` from the repository root.
 
+## Video evidence
+
+- [Primary AWS submission video (three-minute format)](https://youtu.be/FuXHGdqV3_o) — designated by the project owner; independent playback and runtime verification remain pending.
+- [Extended technical walkthrough (supplementary; longer than three minutes)](https://youtu.be/qs7p3W44f84) — optional context only, not the required submission video.
+
 ## Supporting documentation
 
 [Workflow verification](E2E_TEST_REPORT.md) · [Security audit](SECURITY_AUDIT.md) · [Evidence index](evidence/README.md) · [Frontend installer provenance](frontend-snapshot/README.md) · [Recording script](VIDEO_SCRIPT.md) · [Readiness report](FINAL_READINESS_REPORT.md) · [Submission checklist](SUBMISSION_CHECKLIST.md) · [Final verification](FINAL_VERIFICATION.md)
 
-The November 30 AWS benchmark and later CI reproduction use isolated synthetic records. They demonstrate partial remediation, not a production recovery guarantee. The owner-supplied [YouTube demo](https://youtu.be/qs7p3W44f84) is linked above; signed-out playback and duration remain independently unverified. The original agent ledger, exact deployment parity and official entry receipt remain unconfirmed. [HackMatrix materials](../HISTORICAL_MATERIALS.md) are preserved separately.
+The November 30 AWS benchmark and later CI reproduction use isolated synthetic records. They demonstrate partial remediation, not a production recovery guarantee. The owner-supplied [YouTube demo](https://youtu.be/FuXHGdqV3_o) is linked above; signed-out playback and duration remain independently unverified. The original agent ledger, exact deployment parity and official entry receipt remain unconfirmed. [HackMatrix materials](../HISTORICAL_MATERIALS.md) are preserved separately.

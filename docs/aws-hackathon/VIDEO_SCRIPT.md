@@ -1,6 +1,8 @@
 # Demo video script
 
-[Watch our AWS hackathon demo](https://youtu.be/qs7p3W44f84). The owner supplied this link; independent playback and actual runtime remain unverified.
+[Primary AWS hackathon video (three-minute format)](https://youtu.be/FuXHGdqV3_o). The owner designated this as the entry video; independent playback and actual runtime remain unverified.
+
+[Extended technical walkthrough (supplementary; longer than three minutes)](https://youtu.be/qs7p3W44f84) is optional context, not the required entry video.
 
 Target duration **2:50**, with ten seconds of margin. The scenes use the signed-out AWS homepage and public repository evidence. Show only the synthetic data and redacted results committed to the [pinned source snapshot](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/45ac4e022d92eca28af2e694a62d29702f0aae9a). This recording must explain the new AWS review and recovery improvement, not reuse the previous HackMatrix demonstration as the entry video.
 
