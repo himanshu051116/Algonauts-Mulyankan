@@ -14,6 +14,10 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 
 *Architecture and measured recovery results from the November 30 audit. The graphic is a technical illustration, not a live screenshot. [Review summary](docs/aws-hackathon/OFFICIAL_REVIEW.md) · [Benchmark](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
 
+## Post-submission public demo (source preview)
+
+The `/demo` route is a separate no-login synthetic workspace, with the existing overview, sample scrutiny, history, criterion-level reports, rubric and local expert-review simulation. All records and marks are fictional; it makes no production API requests, performs no real scoring and never grants a user session. The authenticated workspace remains unchanged. This is a post-submission enhancement; it is not part of the November 30 measured recovery experiment. Deployment to the AWS pilot has not been verified. Run locally with `npm run dev` and open `/demo`.
+
 ## Why I built Mulyankan
 
 A research proposal can take a lot of time to review, especially when its documents, scheme requirements, technical claims and financial details have to be examined separately. I wanted to build something that helps reviewers understand not just the score, but the reason and evidence behind it.
