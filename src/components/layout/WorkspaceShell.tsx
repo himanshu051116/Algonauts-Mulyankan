@@ -200,7 +200,7 @@ export function WorkspaceShell({
             {session.user.email?.slice(0, 2).toUpperCase() || "MU"}
           </div>
           <div>
-            <strong>{session.user.email?.split("@")[0] || "Mulyankan user"}</strong>
+            <strong>{session.user.is_anonymous ? "Guest applicant" : session.user.email?.split("@")[0] || "Mulyankan user"}</strong>
             <span>{humaniseRole(userRole)}</span>
           </div>
           <button

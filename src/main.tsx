@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import GuestDemo from "./features/demo/GuestDemo";
 
 const App = React.lazy(() => import("./App"));
-const guestRoute = /^\/demo\/?$/.test(window.location.pathname);
+const guestRoute = /^\/demo\/?$/.test(window.location.pathname) && import.meta.env.VITE_GUEST_ACCESS_ENABLED !== "true";
 import { AppErrorBoundary } from "./components/shared/AppErrorBoundary";
 import "./styles.css";
 
