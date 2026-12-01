@@ -1,4 +1,3 @@
-import { supabase } from "../lib/supabase";
 
 function resolveBackendUrl(): string {
   const configured = import.meta.env.VITE_API_URL;
@@ -15,6 +14,7 @@ const BACKEND_URL = resolveBackendUrl();
 const API_PREFIX = `${BACKEND_URL}/api/v1`;
 
 async function getAccessToken(): Promise<string | null> {
+  const { supabase } = await import("../lib/supabase");
   const { data } = await supabase.auth.getSession();
   return data.session?.access_token ?? null;
 }

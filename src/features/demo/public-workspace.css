@@ -1,0 +1,8 @@
+.public-access-notice{flex-wrap:wrap;gap:10px}
+.public-access-notice a,.public-signin-icon{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.public-signin-link{text-decoration:none}
+.public-signin-icon{display:grid;place-items:center;width:36px;height:36px;color:#bbc2ca}
+.public-rubric-category{margin-top:12px}
+.public-rubric-category summary{cursor:pointer;font-weight:700;padding:12px 0}
+.public-locked{text-decoration:none}
+.guest-entry-link{display:block;text-align:center;margin-top:18px;color:#76500b;font-weight:800;text-decoration:underline;text-underline-offset:4px}

@@ -63,6 +63,7 @@ export function Overview({
   statusOf,
   onSubmit,
   onHistory,
+  publicPreview = false,
 }: {
   submissions: Submission[];
   evaluations: Evaluation[];
@@ -70,6 +71,7 @@ export function Overview({
   statusOf: (submission: Submission) => Status;
   onSubmit: () => void;
   onHistory: () => void;
+  publicPreview?: boolean;
 }) {
   const statuses = useMemo(
     () => submissions.map(statusOf),
@@ -167,43 +169,43 @@ export function Overview({
           <div>
             <span>Portfolio score</span>
             <strong>{average ?? "—"}</strong>
-            <small>{average == null ? "No scored proposals" : "/ 100 average"}</small>
+            <small>{publicPreview ? "Sign in to view" : average == null ? "No scored proposals" : "/ 100 average"}</small>
           </div>
         </div>
       </section>
       <section className="stat-grid" aria-label="Portfolio summary">
         <StatCard
           label="Total proposals"
-          value={stats.total}
-          change="All submissions"
+          value={publicPreview ? "—" : stats.total}
+          change={publicPreview ? "Sign in to view" : "All submissions"}
           icon={<FileText />}
           tone="amber"
         />
         <StatCard
           label="In progress"
           value={
-            stats.pending +
+            publicPreview ? "—" : stats.pending +
             stats.evaluating +
             stats.humanReview +
             stats.adjudication +
             stats.committeeReview +
             stats.completed
           }
-          change="Evaluation or human review"
+          change={publicPreview ? "Sign in to view" : "Evaluation or human review"}
           icon={<Clock3 />}
           tone="blue"
         />
         <StatCard
           label="Recommended"
-          value={stats.approved}
-          change={`${stats.total ? Math.round((stats.approved / stats.total) * 100) : 0}% of portfolio`}
+          value={publicPreview ? "—" : stats.approved}
+          change={publicPreview ? "Sign in to view" : `${stats.total ? Math.round((stats.approved / stats.total) * 100) : 0}% of portfolio`}
           icon={<CheckCircle2 />}
           tone="green"
         />
         <StatCard
           label="Needs attention"
-          value={stats.revision + stats.rejected + stats.errors}
-          change="Revision, rejection, or error"
+          value={publicPreview ? "—" : stats.revision + stats.rejected + stats.errors}
+          change={publicPreview ? "Sign in to view" : "Revision, rejection, or error"}
           icon={stats.rejected + stats.errors > stats.revision ? <XCircle /> : <Gauge />}
           tone="yellow"
         />
@@ -243,7 +245,7 @@ export function Overview({
               </div>
             </div>
           ) : (
-            <EmptyMini text="Distribution will appear after the first preliminary scrutiny." />
+            <EmptyMini text={publicPreview ? "Sign in to view portfolio analytics." : "Distribution will appear after the first preliminary scrutiny."} />
           )}
         </div>
         <div className="panel recent-panel">
@@ -268,7 +270,7 @@ export function Overview({
                 />
               ))
           ) : (
-            <EmptyMini text="No proposals submitted yet." />
+            <EmptyMini text={publicPreview ? "Sign in to view recent proposals." : "No proposals submitted yet."} />
           )}
         </div>
       </section>

@@ -19,6 +19,7 @@ import { StatusBadge } from "../../components/shared/StatusBadge";
 import { EmptyMini } from "../../components/shared/EmptyMini";
 import { ExplainabilityCard } from "../../components/shared/ExplainabilityCard";
 import * as api from "../../lib/api";
+import { demoRubric } from "../demo/rubric";
 
 function getStructuredEvaluation(
   evaluation?: Evaluation,
@@ -58,6 +59,7 @@ export function ReportModal({
   status,
   onReviewSaved,
   onClose,
+  publicPreview = false,
 }: {
   userId: string;
   userRole: string;
@@ -68,8 +70,9 @@ export function ReportModal({
   status: Status;
   onReviewSaved: () => Promise<void>;
   onClose: () => void;
+  publicPreview?: boolean;
 }) {
-  const structured = getStructuredEvaluation(evaluation);
+  const structured = publicPreview ? null : getStructuredEvaluation(evaluation);
   const reviewCriteria = structured
     ? structured.detailedScores.map((s) => ({
         key: s.key,
@@ -178,6 +181,7 @@ export function ReportModal({
   }, []);
 
   useEffect(() => {
+    if (publicPreview) return;
     let active = true;
     const load = async () => {
       const [adjudicationResult, decisionResult] = await Promise.all([
@@ -194,7 +198,7 @@ export function ReportModal({
     return () => {
       active = false;
     };
-  }, [submission.id]);
+  }, [submission.id, publicPreview]);
 
   const refreshGovernance = async () => {
     const [adjudicationResult, decisionResult] = await Promise.all([
@@ -439,10 +443,17 @@ export function ReportModal({
           <div className={`report-score ${status} ${automatedScoreReleased ? "" : "not-scored"}`}>
             <strong>{automatedScoreReleased ? officialAutomatedScore : "—"}</strong>
             <span>{automatedScoreReleased ? "/ 100" : "NOT SCORED"}</span>
-            <StatusBadge status={status} />
+            {!publicPreview && <StatusBadge status={status} />}
           </div>
         </div>
-        {evaluation ? (
+        {publicPreview ? (
+          <>
+            <div className="prototype-notice report-prototype-notice"><ShieldCheck size={16}/><span>Blank report view. No proposal has been loaded, no evaluation has run and no scores are available. Sign in to generate or open an actual report.</span></div>
+            <div className="report-grid"><div className="panel report-chart"><h3>Category performance (advisory)</h3><div className="category-bars">{demoRubric.map(c => <div className="category-bar-row" key={c.name}><span title={c.name}>{c.name}</span><div className="category-bar-track"/><strong>— / {c.maximum}</strong></div>)}</div></div><div className="panel report-summary"><span>PRELIMINARY SCRUTINY</span><h3>Eligibility and evidence</h3><p>Not assessed — sign in to load a proposal and run scrutiny. Human review and decisions require authorised accounts.</p></div></div>
+            <div className="panel detailed-score-table"><h3>Evaluation framework — 23 criteria · 6 categories · 100 points</h3>{demoRubric.map(c => <details className="public-rubric-category" key={c.name}><summary>{c.name} · {c.maximum} marks</summary>{c.criteria.map(i => <div className="score-table-row" key={i.id}><div><strong>{i.label}</strong><small>Not assessed</small></div><p>{i.description}</p><b>— / {i.maximum}</b></div>)}</details>)}</div>
+            <div className="panel suggestions"><h3>Suggested improvements</h3><p>Available after a real evaluation.</p><a className="primary-button public-signin-link" href="/">Sign in to access reports</a></div>
+          </>
+        ) : evaluation ? (
           <>
             <div className="prototype-notice report-prototype-notice">
               <ShieldCheck size={16} />
@@ -1043,7 +1054,7 @@ export function ReportModal({
         ) : (
           <EmptyMini text="This proposal has not been scrutinised yet." />
         )}
-        <div className="report-links">
+        {!publicPreview && <div className="report-links">
           {submission.document_id ? (
             <button
               type="button"
@@ -1072,7 +1083,7 @@ export function ReportModal({
           {documentMessage && (
             <span className="alert error">{documentMessage}</span>
           )}
-        </div>
+        </div>}
       </article>
     </div>
   );
