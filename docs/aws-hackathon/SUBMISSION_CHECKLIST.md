@@ -15,7 +15,8 @@ AWS requires an original AWS project reviewed using the Agent Toolkit skill, an 
 - [x] Verify later repository quality, synthetic recovery and credential history checks on that reference.
 - [ ] Review reuse permissions and publish the verified source release draft if appropriate.
 - [ ] Establish exact repository-to-AWS deployment parity (separate from the reproducible synthetic recovery test).
-- [ ] Record and time the dedicated video, publish it on an accepted platform and verify signed-out access.
+- [x] Record the owner-supplied [YouTube demonstration link](https://youtu.be/qs7p3W44f84) in the submission package.
+- [ ] Independently verify signed-out playback and runtime of at most three minutes.
 - [ ] Verify Builder Center participation and the right to submit the project and materials.
 - [ ] Submit the final project links and confirm receipt in the official portal.
 
