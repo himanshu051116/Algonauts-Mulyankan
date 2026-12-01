@@ -1,10 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import GuestDemo from "./features/demo/GuestDemo";
+import PublicWorkspace from "./features/demo/PublicWorkspace";
 
 const App = React.lazy(() => import("./App"));
-const guestRoute = /^\/demo\/?$/.test(window.location.pathname) && import.meta.env.VITE_GUEST_ACCESS_ENABLED !== "true";
+const guestRoute = /^\/(?:demo|workspace)\/?$/.test(window.location.pathname);
 import { AppErrorBoundary } from "./components/shared/AppErrorBoundary";
 import "./styles.css";
 
@@ -13,7 +13,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <AppErrorBoundary>
       <BrowserRouter>
         <React.Suspense fallback={<main className="splash" role="status">Loading Mulyankan…</main>}>
-          {guestRoute ? <GuestDemo /> : <App />}
+          {guestRoute ? <PublicWorkspace /> : <App />}
         </React.Suspense>
       </BrowserRouter>
     </AppErrorBoundary>

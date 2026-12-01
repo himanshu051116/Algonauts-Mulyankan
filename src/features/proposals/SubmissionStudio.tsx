@@ -134,8 +134,10 @@ function contentTypeFor(file: File) {
 
 export function SubmissionStudio({
   onComplete,
+  publicPreview = false,
 }: {
   onComplete: () => Promise<void>;
+  publicPreview?: boolean;
 }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -166,7 +168,7 @@ export function SubmissionStudio({
 
   const selectFile = (requirement: Requirement, candidate: File | null) => {
     setError("");
-    if (!candidate) return;
+    if (publicPreview || !candidate) return;
     const extension = extensionOf(candidate.name);
     if (!requirement.allowedExtensions.includes(extension)) {
       setError(
@@ -199,6 +201,7 @@ export function SubmissionStudio({
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (publicPreview) { setError("Sign in to use this feature."); return; }
     setError("");
     setProgress("");
 
@@ -311,7 +314,7 @@ export function SubmissionStudio({
 
   return (
     <div className="studio-layout">
-      <form className="panel studio-form" onSubmit={submit}>
+      <form className="panel studio-form" onSubmit={submit} noValidate={publicPreview}>
         <div className="panel-heading">
           <div>
             <span>GOVERNED SUBMISSION PACKAGE</span>
@@ -320,6 +323,7 @@ export function SubmissionStudio({
           <FileCheck2 size={24} aria-hidden="true" />
         </div>
 
+        {publicPreview && <div className="alert info" role="note">You are viewing the real submission form. Sign in to enter proposal details, attach documents or run evaluation.</div>}
         <div className="section-label">1. Funding scheme</div>
         <div className="scheme-grid">
           {AVAILABLE_SCHEMES.map((scheme) => (
@@ -344,6 +348,7 @@ export function SubmissionStudio({
               Proposal title <small>{title.length}/160</small>
             </span>
             <input
+              readOnly={publicPreview}
               value={title}
               onChange={(event) => setTitle(event.target.value.slice(0, 160))}
               placeholder="e.g. Autonomous mine safety monitoring system"
@@ -358,6 +363,7 @@ export function SubmissionStudio({
               Executive summary <small>{description.length}/2000</small>
             </span>
             <textarea
+              readOnly={publicPreview}
               value={description}
               onChange={(event) => setDescription(event.target.value.slice(0, 2000))}
               placeholder="Summarise the problem, proposed solution, expected impact, budget, timeline, and implementation approach."
@@ -412,7 +418,7 @@ export function SubmissionStudio({
                     </button>
                   </div>
                 ) : (
-                  <label className="package-file-picker" htmlFor={inputId}>
+                  publicPreview ? <a className="package-file-picker public-locked" href="/"> <ShieldCheck size={17}/> Sign in to upload</a> : <label className="package-file-picker" htmlFor={inputId}>
                     <Upload size={17} aria-hidden="true" />
                     Select document
                     <input
@@ -435,6 +441,7 @@ export function SubmissionStudio({
         <label className="package-confirmation">
           <input
             type="checkbox"
+            disabled={publicPreview}
             checked={rolesConfirmed}
             onChange={(event) => setRolesConfirmed(event.target.checked)}
           />
@@ -458,7 +465,7 @@ export function SubmissionStudio({
           )}
         </div>
 
-        <button className="primary-button submit-button" disabled={loading} type="submit">
+        {publicPreview ? <a className="primary-button submit-button public-signin-link" href="/"><ShieldCheck size={19}/> Sign in to seal package and run scrutiny</a> : <button className="primary-button submit-button" disabled={loading} type="submit">
           {loading ? (
             <Loader2 className="spin" size={19} />
           ) : pendingQueueProposalId ? (
@@ -473,7 +480,7 @@ export function SubmissionStudio({
             : pendingQueueProposalId
               ? "Retry evaluation queue"
               : "Seal package and run scrutiny"}
-        </button>
+        </button>}
         <div className="prototype-notice">
           <ShieldCheck size={16} />
           <span>

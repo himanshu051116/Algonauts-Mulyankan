@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ClipboardCheck,
+  FileText,
+  LogIn,
   EyeOff,
   FlaskConical,
   History,
@@ -15,7 +17,7 @@ import {
 import type { Session } from "@supabase/supabase-js";
 import type { View } from "../../types";
 import { BrandMark } from "../shared/BrandMark";
-import { supabase } from "../../lib/supabase";
+
 
 function NavButton({
   active,
@@ -52,6 +54,8 @@ function humaniseRole(role: string) {
 
 export function WorkspaceShell({
   session,
+  onSignOut,
+  onOpenReport,
   userRole,
   view,
   submissionCount,
@@ -61,7 +65,9 @@ export function WorkspaceShell({
   onNavigate,
   children,
 }: {
-  session: Session;
+  session: Session | null;
+  onSignOut?: () => void;
+  onOpenReport?: () => void;
   userRole: string;
   view: View;
   submissionCount: number;
@@ -71,6 +77,7 @@ export function WorkspaceShell({
   onNavigate: (view: View) => void;
   children: React.ReactNode;
 }) {
+  const publicPreview = session === null;
   const [mobileNav, setMobileNav] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -150,8 +157,9 @@ export function WorkspaceShell({
             onClick={() => navigate("history")}
             icon={<History size={19} />}
             label="Submission history"
-            count={submissionCount}
+            count={publicPreview ? undefined : submissionCount}
           />
+          {publicPreview && onOpenReport && <NavButton active={false} onClick={() => { setMobileNav(false); onOpenReport(); }} icon={<FileText size={19} />} label="Evaluation report & framework" />}
           {["technical_reviewer", "financial_reviewer"].includes(userRole) && (
             <NavButton
               active={view === "shadow-review"}
@@ -197,20 +205,13 @@ export function WorkspaceShell({
         </div>
         <div className="sidebar-user">
           <div className="avatar" aria-hidden="true">
-            {session.user.email?.slice(0, 2).toUpperCase() || "MU"}
+            {session?.user.email?.slice(0, 2).toUpperCase() || "MU"}
           </div>
           <div>
-            <strong>{session.user.is_anonymous ? "Guest applicant" : session.user.email?.split("@")[0] || "Mulyankan user"}</strong>
-            <span>{humaniseRole(userRole)}</span>
+            <strong>{publicPreview ? "Public visitor" : session.user.is_anonymous ? "Guest applicant" : session.user.email?.split("@")[0] || "Mulyankan user"}</strong>
+            <span>{publicPreview ? "Read-only access" : humaniseRole(userRole)}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => void supabase.auth.signOut()}
-            aria-label="Sign out"
-            title="Sign out"
-          >
-            <LogOut size={18} />
-          </button>
+          {publicPreview ? <a className="public-signin-icon" href="/" aria-label="Sign in" title="Sign in"><LogIn size={18}/></a> : <button type="button" onClick={onSignOut} aria-label="Sign out" title="Sign out"><LogOut size={18}/></button>}
         </div>
       </aside>
       {mobileNav && (
@@ -250,7 +251,8 @@ export function WorkspaceShell({
             <strong>{viewTitle}</strong>
           </div>
           <div className="topbar-actions">
-            {view !== "users" && (
+            {publicPreview && <a className="top-action public-signin-link" href="/"><LogIn size={17}/> Sign in</a>}
+            {!publicPreview && view !== "users" && (
               <button
                 type="button"
                 className="refresh-button"

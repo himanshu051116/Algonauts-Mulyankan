@@ -14,9 +14,9 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 
 *Architecture and measured recovery results from the November 30 audit. The graphic is a technical illustration, not a live screenshot. [Review summary](docs/aws-hackathon/OFFICIAL_REVIEW.md) · [Benchmark](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
 
-## Post-submission public demo (source preview)
+## Public read-only workspace (source preview)
 
-The `/demo` route is a separate no-login synthetic workspace, with the existing overview, sample scrutiny, history, criterion-level reports, rubric and local expert-review simulation. All records and marks are fictional; it makes no production API requests, performs no real scoring and never grants a user session. The authenticated workspace remains unchanged. This is a post-submission enhancement; it is not part of the November 30 measured recovery experiment. Deployment to the AWS pilot has not been verified. Run locally with `npm run dev` and open `/demo`.
+Open `/workspace` (or `/demo`) to explore the actual Mulyankan dashboard, submission form, history interface and blank evaluation report without signing in. The same production UI components are used; data and scores are not loaded. Uploads, evaluation, private records, decisions and administrative actions require authentication. No guest account or production API requests are needed. This post-submission frontend enhancement has not been verified on the live AWS pilot. Run locally with `npm run dev` and open `/workspace`. See [public workspace notes](docs/PUBLIC_DEMO.md).
 
 ## Why I built Mulyankan
 

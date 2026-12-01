@@ -400,6 +400,7 @@ function Workspace({ session }: { session: Session }) {
   return (
     <WorkspaceShell
       session={session}
+      onSignOut={() => void supabase.auth.signOut()}
       view={view}
       userRole={userStatus.role}
       submissionCount={submissions.length}

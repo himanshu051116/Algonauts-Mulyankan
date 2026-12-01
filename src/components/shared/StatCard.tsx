@@ -6,7 +6,7 @@ export function StatCard({
   tone,
 }: {
   label: string;
-  value: number;
+  value: number | string;
   change: string;
   icon: React.ReactNode;
   tone: string;

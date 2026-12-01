@@ -35,6 +35,8 @@ export function SubmissionHistory({
   loading,
   statusOf,
   onReviewSaved,
+  publicPreview = false,
+  onOpenReport,
 }: {
   userId: string;
   userRole: string;
@@ -45,6 +47,8 @@ export function SubmissionHistory({
   loading: boolean;
   statusOf: (submission: Submission) => Status;
   onReviewSaved: () => Promise<void>;
+  publicPreview?: boolean;
+  onOpenReport?: () => void;
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | Status>("all");
@@ -88,6 +92,7 @@ export function SubmissionHistory({
           </p>
         </div>
       </section>
+      {publicPreview && <div className="alert info">Private proposal records are not loaded. <a href="/">Sign in to view your records</a>{onOpenReport && <> · <button type="button" className="text-button" onClick={onOpenReport}>View blank evaluation report</button></>}</div>}
       <section className="panel history-panel">
         <div className="history-tools">
           <label className="search-box">
@@ -146,8 +151,7 @@ export function SubmissionHistory({
           </label>
         </div>
         <div className="history-count" aria-live="polite">
-          Showing {filtered.length} of {submissions.length}{" "}
-          {submissions.length === 1 ? "proposal" : "proposals"}
+          {publicPreview ? "Records hidden until sign-in" : <>Showing {filtered.length} of {submissions.length}{" "}{submissions.length === 1 ? "proposal" : "proposals"}</>}
         </div>
         {filtered.length ? (
           <div className="history-list">
@@ -195,10 +199,10 @@ export function SubmissionHistory({
             })}
           </div>
         ) : (
-          <EmptyMini text="No proposals match the current search and filters." />
+          <EmptyMini text={publicPreview ? "Sign in to access your submission history." : "No proposals match the current search and filters."} />
         )}
       </section>
-      {selected && (
+      {!publicPreview && selected && (
         <ReportModal
           userId={userId}
           userRole={userRole}
