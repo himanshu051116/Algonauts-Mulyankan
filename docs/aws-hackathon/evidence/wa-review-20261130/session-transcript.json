@@ -1,0 +1,75 @@
+{
+  "original_session_records": [
+    {
+      "utc": "2026-11-30T09:53:57.233Z",
+      "event": "Tool output identifies the original toolkit revision and skill",
+      "kind": "function_call_output",
+      "session_record_number": 2704,
+      "original_record_sha256": "4a5c35901746cbe10ceb00efc331817282142f7e4aac319f0e29f5b96ca5a6a3"
+    },
+    {
+      "utc": "2026-11-30T09:54:29.607Z",
+      "event": "Codex issued the command to clone and read the AWS skill",
+      "kind": "custom_tool_call",
+      "session_record_number": 2711,
+      "original_record_sha256": "e7e7b47cb7cf29bd9b4a4bd3a236c9df2b075faa86749112744a338412f141d9"
+    },
+    {
+      "utc": "2026-11-30T09:54:45.967Z",
+      "event": "Codex received the AWS skill instructions",
+      "kind": "function_call_output",
+      "session_record_number": 2737,
+      "original_record_sha256": "624e3ff5b6f2ec68ae86096167fd62d4a29909b3c7b828f684fa958fae214efd"
+    },
+    {
+      "utc": "2026-11-30T10:07:50.328Z",
+      "event": "Codex recorded the initialized review and framework inventory",
+      "kind": "custom_tool_call_output",
+      "session_record_number": 3232,
+      "original_record_sha256": "64fad4ad15335fc269372685a6209e76c331b4db415cf4e530a6c057584ab88e"
+    },
+    {
+      "utc": "2026-11-30T10:21:52.484Z",
+      "event": "Original documentation-reader output contains the REL09-BP04 AWS citation",
+      "kind": "function_call_output",
+      "session_record_number": 3523,
+      "original_record_sha256": "dcba1f2ce9a6c5812c11846e64e77e8d5c7342b1de7073ab6c908be148c8db97"
+    },
+    {
+      "utc": "2026-11-30T11:22:02.072Z",
+      "event": "Original log records completion of the 69-shard practice pass",
+      "kind": "custom_tool_call_output",
+      "session_record_number": 4419,
+      "original_record_sha256": "f360ab2d3aca38c65ddf0ed52be88f59dbcb478a6e73645d10d3ddba147fead4"
+    },
+    {
+      "utc": "2026-11-30T11:22:50.857Z",
+      "event": "Original report coverage and source metadata appear in the execution log",
+      "kind": "function_call_output",
+      "session_record_number": 4471,
+      "original_record_sha256": "d7a5b97b349e936dd684dd60899dfb1ce353bf77fea09e77714acc58cb523dca"
+    },
+    {
+      "utc": "2026-11-30T11:24:14.876Z",
+      "event": "The original log records the fixed-sample documentation spot-check",
+      "kind": "custom_tool_call_output",
+      "session_record_number": 4505,
+      "original_record_sha256": "a39804e61ef444e360ff05165b1835090cc72cf8d7d4ddf762ed3a44f94a1dea"
+    },
+    {
+      "utc": "2026-11-30T17:50:47.662Z",
+      "event": "The later same-day verification printed the saved report coverage block",
+      "kind": "function_call_output",
+      "session_record_number": 7014,
+      "original_record_sha256": "d407078f7ab2b71700b968676b9aeb7a5736fb83e5fb86a6e2bf143f3c3279d4"
+    },
+    {
+      "utc": "2026-11-30T17:54:06.533Z",
+      "event": "Codex reported the original full review and its synthetic experiment",
+      "kind": "message",
+      "session_record_number": 7098,
+      "original_record_sha256": "3153073b077d8ea5c6922dbc240c0c75eee69aa20970c36cc05158934d372446"
+    }
+  ],
+  "scope": "Selected original execution records described in sanitized form. SHA-256 is computed over each corresponding original JSONL line including its line ending."
+}
