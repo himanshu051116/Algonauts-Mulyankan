@@ -48,5 +48,31 @@
     "/health": 200,
     "/health/ready": 200
   },
-  "temporary_recovery_resources_removed": true
+  "temporary_recovery_resources_removed": true,
+  "original_session_record_fingerprints": [
+    {
+      "event": "AWS Systems Manager reports the initial PostgreSQL backup",
+      "utc": "2026-12-01T05:32:02.446Z",
+      "session_record_number": 7772,
+      "original_record_sha256": "27307b82ae16ca488f2263cede339c58a10c0edb159194d74bf0e93e7db65e48"
+    },
+    {
+      "event": "AWS Systems Manager returns clean-host restore and smoke-test results",
+      "utc": "2026-12-01T05:47:46.975Z",
+      "session_record_number": 8232,
+      "original_record_sha256": "5fdef4e88eddb30f382d982c9b48f1b1c65db32826376050d05a274dc341cd74"
+    },
+    {
+      "event": "AWS Systems Manager returns public HTTPS checks after the drill",
+      "utc": "2026-12-01T05:49:08.675Z",
+      "session_record_number": 8271,
+      "original_record_sha256": "4a6491061f77e5b095e556067391f41e3a487eccd31954369f256cfff874fa96"
+    },
+    {
+      "event": "AWS EC2 confirms temporary instance, disk and security group cleanup",
+      "utc": "2026-12-01T05:50:13.877Z",
+      "session_record_number": 8325,
+      "original_record_sha256": "a6cfaaea14c30ecb9670c7374c48edf251ccd2b95dbf55ce8704eb307d5d47d1"
+    }
+  ]
 }
