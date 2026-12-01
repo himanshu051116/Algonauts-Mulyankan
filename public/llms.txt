@@ -1,0 +1,32 @@
+# Mulyankan — public review index
+
+> Independent AI-assisted preliminary scrutiny pilot, built by Team Algonauts. Public read-only workspace: real interfaces, no private data, upload, evaluation jobs or account creation.
+
+## Entry points
+
+- [Static reviewer guide](https://mulyankan.noip.at/review.html): readable without JavaScript; architecture, measured improvement, evidence and limitations.
+- [Dashboard](https://mulyankan.noip.at/workspace): interactive read-only workspace (requires JavaScript).
+- [Submission form](https://mulyankan.noip.at/workspace?view=submit): document requirements; submission restricted.
+- [History](https://mulyankan.noip.at/workspace?view=history): private records hidden.
+- [Report and rubric](https://mulyankan.noip.at/workspace?view=report): blank report; 23 criteria, six categories, 100 points.
+
+## AWS hackathon contribution
+
+REL09-BP04, periodic recovery to verify backup integrity. Documented assessment covered 261 practices; coverage is not compliance. November 30, 2026 isolated synthetic experiment: correct verdicts 6/12 -> 12/12; invalid inputs accepted 6/9 -> 0/9; valid restore verification median 235 ms (197-259 ms). Baseline reconstructed with pg_restore --list. Partial remediation, not production disaster recovery or RTO.
+
+## Evidence
+
+- [Written submission](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/docs/aws-hackathon/SUBMISSION_WRITEUP.md): Purpose, architecture, finding, implementation and limitations.
+- [Agent-led review](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/docs/aws-hackathon/OFFICIAL_REVIEW.md): Documented assessment of 261 practices; not a claim of full compliance.
+- [Selected finding: REL09-BP04](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/docs/aws-hackathon/SELECTED_RECOMMENDATION.md): Periodic recovery to verify backup integrity.
+- [AWS architecture](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/docs/aws-hackathon/AWS_ARCHITECTURE.md): Observed pilot architecture and constraints.
+- [Recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/scripts/backup/verify-postgres-recovery.sh): Isolated restore and record-digest verification.
+- [Before and after benchmark](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md): Comparison protocol and scope.
+- [Raw AWS benchmark CSV](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/docs/aws-hackathon/evidence/recovery-benchmark.csv): Twelve synthetic test verdicts.
+- [CI reproduction](https://github.com/himanshu051116/Algonauts-Mulyankan/blob/719c7156374e648d98cf05c3de2d6ce8c523fc10/docs/aws-hackathon/evidence/CI_RECOVERY_REPRODUCTION.md): Separate reproduction, not a production restore.
+- [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46561804018): Source checks for public workspace merge.
+- [Primary submission video](https://youtu.be/FuXHGdqV3_o): Owner-designated three-minute-format video; independent duration and playback unverified.
+
+## Scope
+
+Public access is a post-submission enhancement. No fake scores or private records are displayed. Human decisions require authorised accounts. Exact deployed-source parity, original assessment ledger, and independent primary video duration/playback remain unconfirmed.

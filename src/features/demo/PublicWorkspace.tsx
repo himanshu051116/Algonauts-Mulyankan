@@ -16,8 +16,9 @@ const noAction = async () => {};
 const reportTemplate: Submission = { id: "public-blank-report", title: "Evaluation report", description: "Blank report interface — no proposal or score loaded.", status: "pending" };
 
 export default function PublicWorkspace() {
-  const [view, setView] = useState<View>("overview");
-  const [reportOpen, setReportOpen] = useState(false);
+  const requested = new URLSearchParams(window.location.search).get("view");
+  const [view, setView] = useState<View>(requested === "submit" || requested === "history" ? requested : "overview");
+  const [reportOpen, setReportOpen] = useState(requested === "report");
   const navigate = (next: View) => {
     if (["overview", "submit", "history"].includes(next)) setView(next);
   };
@@ -27,6 +28,7 @@ export default function PublicWorkspace() {
       onOpenReport={() => setReportOpen(true)}>
       <div className="alert info workspace-alert public-access-notice" role="note">
         <span><strong>Public read-only workspace.</strong> Explore the real Mulyankan interface. Private records, uploads, scoring and review actions require sign-in.</span>
+        <a href="/review.html">Reviewer guide &amp; evidence</a>
         <a href="/">Sign in to use features</a>
       </div>
       {view === "overview" && <Overview publicPreview submissions={noSubmissions} evaluations={noEvaluations} loading={false} statusOf={statusOf} onSubmit={() => navigate("submit")} onHistory={() => navigate("history")}/>}
