@@ -10,9 +10,9 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 
 [Live application](https://mulyankan.noip.at/) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
 
-![Mulyankan V8.1 public landing-page design preview, showing the evaluation framework and evidence workbench](docs/assets/screenshots/homepage-v81-preview.jpg)
+![Mulyankan project overview — AI-assisted evaluation, framework, architecture and application modules](docs/assets/screenshots/project-overview.webp)
 
-*V8.1 landing-page preview rendered from our local design source. This is not a fresh capture of the running AWS deployment. The [November 30 audit capture](docs/aws-hackathon/evidence/homepage-desktop.png) is retained as live-site evidence.*
+*Illustrative project overview from our earlier prototype; the displayed statistics and technology stack are not current AWS deployment measurements. See the [current AWS architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) and [measured recovery results](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
 
 ## Why I built Mulyankan
 
