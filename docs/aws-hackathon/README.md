@@ -4,7 +4,7 @@ For this AWS hackathon, we reviewed our existing research-scrutiny application w
 
 **261 practices assessed · REL09-BP04 · 6/12 to 12/12 correct synthetic recovery verdicts.**
 
-[Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live AWS pilot](https://mulyankan.noip.at/) · [Our written submission](SUBMISSION_WRITEUP.md) · [Official event](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you)
+[Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live AWS pilot](https://mulyankan.noip.at/) · [Public workspace](https://mulyankan.noip.at/workspace) · [Reviewer guide](https://mulyankan.noip.at/review.html) · [Our written submission](SUBMISSION_WRITEUP.md) · [Official event](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you)
 
 ![AWS architecture and measured recovery evidence](../assets/screenshots/aws-evidence-overview.svg)
 

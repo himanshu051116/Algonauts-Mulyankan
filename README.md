@@ -8,7 +8,7 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 [![Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml/badge.svg?branch=main)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/postgres-recovery.yml)
 [![Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/credential-history.yml/badge.svg?branch=main)](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/workflows/credential-history.yml)
 
-[Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live application](https://mulyankan.noip.at/) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
+[Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live application](https://mulyankan.noip.at/) · [Public workspace](https://mulyankan.noip.at/workspace) · [Reviewer guide](https://mulyankan.noip.at/review.html) · [Plain-text index](https://mulyankan.noip.at/llms.txt) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
 
 ![Mulyankan AWS hackathon — evaluation workflow, observed architecture, REL09-BP04 and synthetic recovery benchmark](docs/assets/screenshots/aws-evidence-overview.svg)
 

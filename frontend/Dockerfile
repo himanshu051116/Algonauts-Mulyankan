@@ -7,6 +7,7 @@ RUN npm config set registry https://registry.npmjs.org/ \
 
 COPY tsconfig.json vite.config.ts eslint.config.js index.html ./
 COPY src/ src/
+COPY public/ public/
 
 ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_PUBLISHABLE_KEY
