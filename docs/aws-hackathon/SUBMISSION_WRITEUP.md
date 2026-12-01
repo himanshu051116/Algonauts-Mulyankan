@@ -57,4 +57,4 @@ The finding is **partially remediated**. We demonstrated recovery verification f
 - [Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563883) · [Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563913) · [Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546564166)
 - [Final verification and outstanding items](FINAL_VERIFICATION.md)
 
-The verified v0.8.0 source release remains a draft at an earlier commit. The dedicated public before-and-after video and Builder Center submission receipt are not confirmed in this repository. Mulyankan is an independent pilot and does not claim government endorsement.
+The verified v0.8.0 source release remains a draft at an earlier commit. Our [dedicated before-and-after demonstration](https://youtu.be/qs7p3W44f84) is linked here; independent signed-out playback and duration verification remain pending. The Builder Center submission receipt is not confirmed. Mulyankan is an independent pilot and does not claim government endorsement.
