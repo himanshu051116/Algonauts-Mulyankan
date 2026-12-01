@@ -53,8 +53,8 @@ The finding is **partially remediated**. We demonstrated recovery verification f
 ## References
 
 - [AWS hackathon evidence index](README.md)
-- [Pinned tested source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/85a0eee22e22bd4374df80e5e8cab3f4b615c452) · [Original tested recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/6692ef7c04633c5754b8cbbe3898b9056fb7310a)
-- [Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538662084) · [Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538662055) · [Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538661985)
+- [Pinned tested source](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/0442cbca216a693dcfc7683f04e00cdd296b9485) · [Original tested recovery implementation](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/6692ef7c04633c5754b8cbbe3898b9056fb7310a)
+- [Repository quality](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563883) · [Recovery regression](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563913) · [Credential history scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546564166)
 - [Final verification and outstanding items](FINAL_VERIFICATION.md)
 
 The verified v0.8.0 source release remains a draft at an earlier commit. The dedicated public before-and-after video and Builder Center submission receipt are not confirmed in this repository. Mulyankan is an independent pilot and does not claim government endorsement.

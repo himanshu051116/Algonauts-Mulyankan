@@ -24,3 +24,7 @@ The later source snapshot [45ac4e0](https://github.com/himanshu051116/Algonauts-
 [CI reproduction methodology and job link](CI_RECOVERY_REPRODUCTION.md). The original full agent ledger was not available during this final verification and has not been reconstructed or claimed to be attached.
 
 The [V8.1 installer provenance record](../frontend-snapshot/installer-provenance.json) confirms the archived installer matches the original AWS release object. This does not establish current container or deployed filesystem parity.
+
+## Automated result validation
+
+The recovery workflow now preserves the raw output, a normalized CSV and a machine-readable JSON summary as a short-lived GitHub Actions artifact after verifying all four expected cases across three repetitions. The parser rejects malformed, missing, duplicate or incorrect results. It reports the runner image ID and timings without treating them as production measurements. The historical AWS and later CI CSVs remain unchanged and have regression coverage. Compare the published benchmark only with its matching environment.
