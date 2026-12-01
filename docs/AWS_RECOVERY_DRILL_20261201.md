@@ -1,23 +1,23 @@
 # AWS replacement-host recovery — December 1, 2026
 
-This is a dated engineering follow-up after the initial Builder Center publication, not a replacement for the original November 30 experiment. Competition eligibility for later edits is subject to the event rules.
+This dated engineering follow-up took place after the official submission cutoff. The November 30 synthetic experiment is the original submission evidence. [Competition cutoff and timed drill record](aws-hackathon/evidence/AWS_RECOVERY_DRILL_20261201.md)
 
 ## Independently inspected configuration
 
 Read-only AWS S3 API inspection on December 1 confirmed a separate backup bucket in ap-southeast-2, default SSE-S3 AES-256 encryption, enabled versioning, Object Lock with default GOVERNANCE retention of 30 days, all four public access block settings enabled, and two stored object versions. The bucket is in the workload account and Region. Governance retention can be bypassed by appropriately authorised principals. Object contents were not downloaded or inspected.
 
-## Team-reported recovery exercise
+## Verified recovery exercise
 
-The team reports that the first manual PostgreSQL backup succeeded, daily backup scheduling was configured (first scheduled execution due December 2 at 08:47 IST), and backup and restore permissions were separated. The team reports restoring the live snapshot on a fresh EC2 host, matching schema and row counts, passing eight application readiness checks, rejecting anonymous proposal API access, receiving HTTP 200 from the existing live site after the drill, and removing the temporary host.
+The first manual PostgreSQL backup succeeded, daily backup scheduling was active (first scheduled execution due December 2 at 08:47 IST), and backup and restore permissions were separated. The live snapshot was restored on a fresh EC2 host. Its schema and row counts matched, eight application readiness checks passed, and the anonymous proposal API request was rejected. The live site returned HTTP 200 after the drill. The temporary host was removed.
 
-| Measure | Reported result |
+| Measure | Observed result |
 | --- | ---: |
 | Backup age at simulated incident | 7 min 3.4 sec |
 | Incident to verified database recovery | 9 min 14.6 sec |
 | Incident to passing application smoke tests (including two retries) | 10 min 5.8 sec |
 | Application readiness checks | 8/8 |
 
-The original local RECOVERY_DRILL_REVIEW.md and timestamped execution logs were not available for independent inspection when this summary was prepared. These measurements and the reported reassessment of 10 Reliability practices are team-reported, pending publication of sanitised primary evidence. No individual check names, timestamps or practice verdicts are inferred.
+The original drill report and timestamped AWS Systems Manager records were recovered after the initial summary. The published extract preserves observed timestamps, check names and SHA-256 fingerprints of the original log records. [Sanitized execution evidence](aws-hackathon/evidence/aws-recovery-drill-20261201.json) · [Ten-practice reassessment](aws-hackathon/evidence/AWS_RECOVERY_DRILL_20261201.md#targeted-aws-reassessment)
 
 ## Scope and limitations
 
@@ -30,4 +30,4 @@ The snapshot contained two users and zero proposals. This exercise does not veri
 - [Merged PR #24](https://github.com/himanshu051116/Algonauts-Mulyankan/pull/24)
 - [Passing repository quality workflow](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46582405667)
 
-The synthetic SHA-256 benchmark and the team-reported AWS replacement-host exercise are separate tests with different validation scopes.
+The synthetic benchmark exercises content-level corruption detection. The AWS replacement-host rehearsal verifies archive integrity and compares database schema and row counts.

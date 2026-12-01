@@ -1,0 +1,78 @@
+{
+  "scope": "Post-competition recovery rehearsal. The drill used the AWS pilot's PostgreSQL backup in an isolated host.",
+  "region": "ap-southeast-2",
+  "simulated_incident_utc": "2026-12-01T05:37:29.361846+00:00",
+  "recovery_point_utc": "2026-12-01T05:30:25.929975+00:00",
+  "verified_database_utc": "2026-12-01T05:46:43.911863546Z",
+  "application_smoke_passed_utc": "2026-12-01T05:47:35.164841749Z",
+  "observed_seconds": {
+    "recovery_point_age": 423.432,
+    "to_verified_database": 554.55,
+    "to_verified_application": 605.803,
+    "successful_postgres_import": 0.647
+  },
+  "unsuccessful_attempts_before_import": [
+    {
+      "end_utc": "2026-12-01T05:40:42.483Z",
+      "reason": "Recovery reader did not receive object-retention metadata. The operator separately verified retention on the version."
+    },
+    {
+      "end_utc": "2026-12-01T05:44:27.020Z",
+      "reason": "Local object-storage image was unavailable at its original registry."
+    }
+  ],
+  "recovery_archive": {
+    "size_bytes": 121272,
+    "version_verified": true,
+    "sha256_verified": true,
+    "s3_retention_mode": "GOVERNANCE",
+    "retention_days": 30,
+    "contains_proposals": false
+  },
+  "database_schema_and_counts_matched": true,
+  "deployed_backend_archive_checksum_verified": true,
+  "recovered_liveness_status": 200,
+  "recovered_readiness_passed": [
+    "database",
+    "malware_scanner",
+    "migration",
+    "ocr_runtime",
+    "redis",
+    "reference_data",
+    "storage",
+    "worker"
+  ],
+  "recovered_anonymous_proposal_list_status": 401,
+  "production_https_status_after_drill": {
+    "/": 200,
+    "/health": 200,
+    "/health/ready": 200
+  },
+  "temporary_recovery_resources_removed": true,
+  "original_session_record_fingerprints": [
+    {
+      "event": "AWS Systems Manager reports the initial PostgreSQL backup",
+      "utc": "2026-12-01T05:32:02.446Z",
+      "session_record_number": 7772,
+      "original_record_sha256": "27307b82ae16ca488f2263cede339c58a10c0edb159194d74bf0e93e7db65e48"
+    },
+    {
+      "event": "AWS Systems Manager returns clean-host restore and smoke-test results",
+      "utc": "2026-12-01T05:47:46.975Z",
+      "session_record_number": 8232,
+      "original_record_sha256": "5fdef4e88eddb30f382d982c9b48f1b1c65db32826376050d05a274dc341cd74"
+    },
+    {
+      "event": "AWS Systems Manager returns public HTTPS checks after the drill",
+      "utc": "2026-12-01T05:49:08.675Z",
+      "session_record_number": 8271,
+      "original_record_sha256": "4a6491061f77e5b095e556067391f41e3a487eccd31954369f256cfff874fa96"
+    },
+    {
+      "event": "AWS EC2 confirms temporary instance, disk and security group cleanup",
+      "utc": "2026-12-01T05:50:13.877Z",
+      "session_record_number": 8325,
+      "original_record_sha256": "a6cfaaea14c30ecb9670c7374c48edf251ccd2b95dbf55ce8704eb307d5d47d1"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+capability,pillar,title,aws_url
+FND01,cloud-foundations,Multi-account environment,https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd01.html
+FND02,cloud-foundations,Identity and access management,https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02.html
+FND03,cloud-foundations,Central observability management,https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd03.html
+FND04,cloud-foundations,Resource and inventory management,https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd04.html
+FND05,cloud-foundations,Security and compliance,https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05.html
+FND06,cloud-foundations,Cloud financial management,https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd06.html
+FND07,cloud-foundations,Networking and connectivity,https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd07.html
+COST01,cost-optimization,Practice cloud financial management,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01.html
+COST02,cost-optimization,Monitor cost and usage,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost02.html
+COST03,cost-optimization,Manage the lifecycle of resources,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost03.html
+COST04,cost-optimization,Plan for data transfer,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost04.html
+COST05,cost-optimization,Evaluate cost when selecting services,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost05.html
+COST06,cost-optimization,"Select the correct resource type, size, and number",https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html
+COST07,cost-optimization,Select the best pricing model,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost07.html
+COST08,cost-optimization,Manage demand and supply resources,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost08.html
+COST09,cost-optimization,Optimize over time,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost09.html
+COST10,cost-optimization,Automate operations,https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html
+OPS01,operational-excellence,Observe from multiple perspectives,https://docs.aws.amazon.com/wellarchitected/latest/framework/ops01.html
+OPS02,operational-excellence,Derive essential insights,https://docs.aws.amazon.com/wellarchitected/latest/framework/ops02.html
+OPS03,operational-excellence,Adopt change flow processes with quality gates,https://docs.aws.amazon.com/wellarchitected/latest/framework/ops03.html
+OPS04,operational-excellence,Mitigate deployment risks,https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04.html
+OPS05,operational-excellence,Establish workload supportability for production,https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05.html
+OPS06,operational-excellence,Create an effective event response,https://docs.aws.amazon.com/wellarchitected/latest/framework/ops06.html
+OPS07,operational-excellence,Learn and evolve from events,https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07.html
+PERF01,performance-efficiency,Validate workload performance requirements,https://docs.aws.amazon.com/wellarchitected/latest/framework/perf01.html
+PERF02,performance-efficiency,Compute and hardware,https://docs.aws.amazon.com/wellarchitected/latest/framework/perf02.html
+PERF03,performance-efficiency,Data management,https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03.html
+PERF04,performance-efficiency,Networking and content delivery,https://docs.aws.amazon.com/wellarchitected/latest/framework/perf04.html
+PERF05,performance-efficiency,"Monitor, test, and improve workload performance",https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05.html
+REL01,reliability,Manage service quotas and constraints,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01.html
+REL02,reliability,Plan your network topology,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel02.html
+REL03,reliability,Design your workload service architecture,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03.html
+REL04,reliability,Design interactions in a distributed system to prevent failures,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04.html
+REL05,reliability,Design interactions in a distributed system to mitigate or withstand failures,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05.html
+REL06,reliability,Monitor workload resources,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel06.html
+REL07,reliability,Design your workload to adapt to changes in demand,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html
+REL08,reliability,Implement change,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel08.html
+REL09,reliability,Back up data,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09.html
+REL10,reliability,Use fault isolation to protect your workload,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10.html
+REL11,reliability,Design your workload to withstand component failures,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11.html
+REL12,reliability,Test reliability,https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12.html
+REL13,reliability,Plan for Disaster Recovery (DR),https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13.html
+SEC01,security,Securely operate your workload,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01.html
+SEC02,security,Identity management,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec02.html
+SEC03,security,Permissions management,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec03.html
+SEC04,security,Detection,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec04.html
+SEC05,security,Protecting networks,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec05.html
+SEC06,security,Protecting compute,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec06.html
+SEC07,security,Data classification,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec07.html
+SEC08,security,Protecting data at rest,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec08.html
+SEC09,security,Protecting data in transit,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09.html
+SEC10,security,Incident response,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec10.html
+SEC11,security,Application security,https://docs.aws.amazon.com/wellarchitected/latest/framework/sec11.html
+SUS01,sustainability,Measure and monitor sustainability,https://docs.aws.amazon.com/wellarchitected/latest/framework/sus01.html
+SUS02,sustainability,Optimize resource provisioning,https://docs.aws.amazon.com/wellarchitected/latest/framework/sus02.html
+SUS03,sustainability,Enhance workload efficiency,https://docs.aws.amazon.com/wellarchitected/latest/framework/sus03.html
+SUS04,sustainability,Optimize data and processing,https://docs.aws.amazon.com/wellarchitected/latest/framework/sus04.html

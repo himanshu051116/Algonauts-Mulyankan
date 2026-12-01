@@ -1,0 +1,137 @@
+{
+  "run": "20261130T100511Z-6k3m",
+  "mode": "full",
+  "started_utc": "2026-11-30T10:05:11Z",
+  "framework_index_retrieved_utc": "2026-11-30T10:07:19Z",
+  "framework_index_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json",
+  "toolkit": {
+    "repository": "https://github.com/aws/agent-toolkit-for-aws",
+    "revision": "a2ba262c1a05b69c0bc3c77ccd86b10f083079d0",
+    "skill_version": "5",
+    "skill_git_blob": "f70fc68b5359b68970775f53aaca67b41cde62b1",
+    "matched_upstream_raw_skill_bytes": true
+  },
+  "capabilities": 57,
+  "practices": 261,
+  "shards": 69,
+  "workload_pillars": 6,
+  "cloud_foundations_appendix": true,
+  "capabilities_by_area": {
+    "cloud-foundations": 7,
+    "operational-excellence": 7,
+    "security": 11,
+    "reliability": 13,
+    "performance-efficiency": 5,
+    "cost-optimization": 10,
+    "sustainability": 4
+  },
+  "practices_by_area": {
+    "cloud-foundations": 45,
+    "operational-excellence": 28,
+    "security": 52,
+    "reliability": 63,
+    "performance-efficiency": 26,
+    "cost-optimization": 33,
+    "sustainability": 14
+  },
+  "verdict_totals": {
+    "Partially Implemented": 191,
+    "Not Implemented": 18,
+    "Not Applicable": 6,
+    "Cannot Determine": 46
+  },
+  "risk_totals": {
+    "High": 9,
+    "Medium": 170,
+    "Low": 30,
+    "-": 52
+  },
+  "citations_matching_archived_aws_toc": 261,
+  "verdicts_and_risks_matching_original_report": 261,
+  "rows_recording_aws_mcp_read": 261,
+  "rows_matching_direct_original_reader_metadata_in_recovered_log": 49,
+  "original_citation_spot_check": [
+    {
+      "practice_id": "REL09-BP01",
+      "source_shard": "S01",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 6305,
+      "recorded_reread_length": 6305
+    },
+    {
+      "practice_id": "SEC01-BP01",
+      "source_shard": "S14",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 6678,
+      "recorded_reread_length": 6678
+    },
+    {
+      "practice_id": "SEC07-BP01",
+      "source_shard": "S21",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 5454,
+      "recorded_reread_length": 5454
+    },
+    {
+      "practice_id": "REL02-BP01",
+      "source_shard": "S28",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 8547,
+      "recorded_reread_length": 8547
+    },
+    {
+      "practice_id": "REL08-BP01",
+      "source_shard": "S35",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 6937,
+      "recorded_reread_length": 6937
+    },
+    {
+      "practice_id": "PERF03-BP01",
+      "source_shard": "S42",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 6958,
+      "recorded_reread_length": 6958
+    },
+    {
+      "practice_id": "COST05-BP01",
+      "source_shard": "S49",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 5154,
+      "recorded_reread_length": 5154
+    },
+    {
+      "practice_id": "SUS02-BP01",
+      "source_shard": "S56",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 10298,
+      "recorded_reread_length": 10298
+    },
+    {
+      "practice_id": "FND04-BP05",
+      "source_shard": "S63",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 9669,
+      "recorded_reread_length": 9669
+    },
+    {
+      "practice_id": "FND07-BP01",
+      "source_shard": "S69",
+      "outcome_excerpt_match_recorded": true,
+      "tail_excerpt_match_recorded": true,
+      "recorded_length": 13547,
+      "recorded_reread_length": 13547
+    }
+  ],
+  "related_public_source_snapshot": "89bc68310ddc3fd77bc8cc9733ef1c36973c8f8e",
+  "rows_with_related_public_file_references": 9
+}
