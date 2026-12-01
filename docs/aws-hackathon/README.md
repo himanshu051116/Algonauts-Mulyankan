@@ -6,7 +6,7 @@ For this AWS hackathon, we reviewed our existing research-scrutiny application w
 
 [Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live AWS pilot](https://mulyankan.noip.at/) · [Public workspace](https://mulyankan.noip.at/workspace) · [Reviewer guide](https://mulyankan.noip.at/review.html) · [Our written submission](SUBMISSION_WRITEUP.md) · [Official event](https://builder.aws.com/build/hackathons/7a94862a-95ea-37c2-9644-710d158a1316/let-the-agent-review-you)
 
-![AWS architecture and measured recovery evidence](../assets/screenshots/aws-evidence-overview.svg)
+![Mulyankan AWS architecture, scaled synthetic recovery evidence and reported replacement-host rehearsal](evidence/Mulyankan_Infographic_QR_Fixed.png)
 
 ## Review, implementation and results
 

@@ -10,7 +10,7 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 
 [Watch our three-minute AWS hackathon demo](https://youtu.be/FuXHGdqV3_o) · [Live application](https://mulyankan.noip.at/) · [Public workspace](https://mulyankan.noip.at/workspace) · [Reviewer guide](https://mulyankan.noip.at/review.html) · [Plain-text index](https://mulyankan.noip.at/llms.txt) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
 
-![Mulyankan AWS hackathon — evaluation workflow, observed architecture, REL09-BP04 and synthetic recovery benchmark](docs/assets/screenshots/aws-evidence-overview.svg)
+![Mulyankan AWS hackathon — evaluation workflow, REL09-BP04, scaled synthetic recovery benchmark and reported AWS recovery rehearsal](docs/aws-hackathon/evidence/Mulyankan_Infographic_QR_Fixed.png)
 
 *Architecture and measured recovery results from the November 30 audit. The graphic is a technical illustration, not a live screenshot. [Review summary](docs/aws-hackathon/OFFICIAL_REVIEW.md) · [Benchmark](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
 
