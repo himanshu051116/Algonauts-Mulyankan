@@ -22,4 +22,18 @@ jobs:
       - name: Run synthetic restore and recovery regression checks
         run: |
           docker pull postgres:16-alpine
-          bash scripts/backup/verify-postgres-recovery.sh
+          set -o pipefail
+          mkdir -p /tmp/mulyankan-recovery-evidence
+          bash scripts/backup/verify-postgres-recovery.sh | tee /tmp/mulyankan-recovery-evidence/raw-output.txt
+      - name: Validate result matrix and prepare evidence
+        run: |
+          python3 scripts/quality/validate_recovery_evidence.py /tmp/mulyankan-recovery-evidence/raw-output.txt \
+            --csv-output /tmp/mulyankan-recovery-evidence/results.csv \
+            --json-output /tmp/mulyankan-recovery-evidence/summary.json
+      - name: Retain recovery evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-evidence-${{ github.sha }}
+          path: /tmp/mulyankan-recovery-evidence/
+          if-no-files-found: error
+          retention-days: 30

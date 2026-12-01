@@ -10,9 +10,11 @@ Built by Team Algonauts · AWS-hosted pilot · Application version 0.8.0
 
 [Live application](https://mulyankan.noip.at/) · [AWS hackathon entry](docs/aws-hackathon/README.md) · [Architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) · [Documentation](docs/README.md)
 
+**Illustrative project overview (not a live screenshot or measured application results).**
+
 ![Mulyankan project overview — AI-assisted evaluation, framework, architecture and application modules](docs/assets/screenshots/project-overview.webp)
 
-*Illustrative project overview from our earlier prototype; the displayed statistics and technology stack are not current AWS deployment measurements. See the [current AWS architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) and [measured recovery results](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
+*Illustrative prototype artwork — dashboard counts, scores, category weights and the pictured technology stack are not verified current measurements. The authoritative details are in our [evaluation contract](EVALUATION_SYSTEM.md), [AWS architecture](docs/aws-hackathon/AWS_ARCHITECTURE.md) and [recovery benchmark](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md).*
 
 ## Why I built Mulyankan
 
@@ -52,8 +54,8 @@ The AWS test used two synthetic proposals and 46 criterion outcomes, with four c
 | Written entry | [Our submission write-up](docs/aws-hackathon/SUBMISSION_WRITEUP.md) |
 | AWS workload | [Architecture and deployment](docs/aws-hackathon/AWS_ARCHITECTURE.md) |
 | Implementation | [Recovery script](scripts/backup/verify-postgres-recovery.sh) |
-| Tested code | [Pinned source revision](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/85a0eee22e22bd4374df80e5e8cab3f4b615c452) |
-| Latest tested snapshot | [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538662084) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538662055) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46538661985) |
+| Tested code | [Pinned source revision](https://github.com/himanshu051116/Algonauts-Mulyankan/tree/0442cbca216a693dcfc7683f04e00cdd296b9485) |
+| Verified source checks | [Quality CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563883) · [Recovery CI](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546563913) · [History scan](https://github.com/himanshu051116/Algonauts-Mulyankan/actions/runs/46546564166) |
 | Demo | [Recording script](docs/aws-hackathon/VIDEO_SCRIPT.md); dedicated public video link unconfirmed |
 | Submission readiness | [Final verification record](docs/aws-hackathon/FINAL_VERIFICATION.md) |
 
@@ -103,7 +105,7 @@ docker pull postgres:16-alpine
 bash scripts/backup/verify-postgres-recovery.sh
 ```
 
-The script creates its own temporary network-isolated PostgreSQL container and synthetic records. It does not use production credentials, mounts or proposal data. Its four scenarios are valid, wrong-content, truncated and missing archives. See the [benchmark protocol](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md) for the original AWS results and scope.
+The script creates its own temporary network-isolated PostgreSQL container and synthetic records. It does not use production credentials, mounts or proposal data. Its four scenarios are valid, wrong-content, truncated and missing archives. See the [benchmark protocol](docs/aws-hackathon/BEFORE_AFTER_BENCHMARK.md) for the original AWS results and scope. The recovery workflow also validates its emitted rows and retains a CSV and JSON result artifact; see [recovery evidence](docs/aws-hackathon/evidence/README.md).
 
 ## Run the application locally
 
@@ -113,10 +115,17 @@ Requirements: Git, Docker with Compose, and a Supabase project with email/passwo
 git clone https://github.com/himanshu051116/Algonauts-Mulyankan.git
 cd Algonauts-Mulyankan
 cp .env.example .env
-docker compose up --build -d
 ```
 
-Before starting Compose, configure the database and storage secrets and Supabase settings in the local environment file, including `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_URL`. Never commit the populated environment file. See the [contributor guide](CONTRIBUTING.md) and [Windows instructions](docs/LOCAL_WINDOWS_RUNTIME.md) for setup details.
+Configure the database and storage secrets and Supabase settings in the local environment file, including `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_URL`. Never commit the populated environment file. Because the local PostgreSQL password is interpolated into a database URL, use a long URL-safe random password. Configure Supabase Auth redirect URLs for `/auth/callback` and `/auth/reset-password`. Then start the stack:
+
+```bash
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps
+```
+
+See the [contributor guide](CONTRIBUTING.md) and [Windows instructions](docs/LOCAL_WINDOWS_RUNTIME.md) for setup details.
 
 The frontend runs at http://localhost:3000 and the API at http://localhost:8000. Once a confirmed Supabase account exists, an authorised operator can bootstrap the initial administrator using the documented command:
 
