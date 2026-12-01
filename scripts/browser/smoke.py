@@ -53,7 +53,10 @@ def run_case(browser: Browser, case: str, *, mobile: bool = False) -> None:
             route.abort()
             return
         path = url.path
-        if path == "/auth/v1/token":
+        if case == "guest" and path.startswith(("/auth/", "/api/")):
+            unexpected.append("guest contacted a protected service")
+            route.abort()
+        elif path == "/auth/v1/token":
             route.fulfill(status=200, json=session_fixture())
         elif path == "/auth/v1/recover":
             route.fulfill(status=200, json={})
@@ -81,7 +84,24 @@ def run_case(browser: Browser, case: str, *, mobile: bool = False) -> None:
 
     context.route("**/*", mock)
     try:
-        if case == "invalid_recovery":
+        if case == "guest":
+            page.goto(ORIGIN + "/demo")
+            expect(page.get_by_text("Interactive synthetic demo — no login required")).to_be_visible()
+            expect(page.locator("#workspace-main")).to_have_count(0)
+            page.get_by_role("button", name="Start scrutiny").click()
+            page.get_by_label("Low-emission haulage — feasibility study", exact=False).check()
+            page.get_by_role("button", name="Run sample scrutiny").click()
+            expect(page.get_by_text("Withheld", exact=True)).to_be_visible()
+            page.get_by_role("button", name="Technical clarity", exact=False).click()
+            expect(page.get_by_text("No mark released in this sample scenario.")).to_be_visible()
+            page.get_by_role("button", name="Explore expert review").click()
+            page.get_by_role("button", name="Preview local recommendation").click()
+            expect(page.get_by_text("Nothing was sent or saved.", exact=False)).to_be_visible()
+            page.get_by_role("button", name="Evaluation framework").click()
+            expect(page.get_by_role("heading", name="23 criteria · 6 categories · 100 points")).to_be_visible()
+            page.get_by_role("button", name="Reset demo").click()
+            expect(page.get_by_role("heading", name="Standardise coal R&D proposal review.")).to_be_visible()
+        elif case == "invalid_recovery":
             page.goto(ORIGIN + "/auth/reset-password")
             expect(page.get_by_role("heading", name="The password-reset link is invalid or has expired.")).to_be_visible()
             page.get_by_role("button", name="Return to sign in").click()
@@ -138,6 +158,8 @@ def main() -> None:
             for case in ("anonymous", "invalid_recovery", "pending", "account_error", "active"):
                 run_case(browser, case)
             run_case(browser, "anonymous", mobile=True)
+            run_case(browser, "guest")
+            run_case(browser, "guest", mobile=True)
         finally:
             browser.close()
 

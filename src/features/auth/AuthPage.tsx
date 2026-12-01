@@ -230,6 +230,7 @@ export function Auth({ callbackFailed = false }: { callbackFailed?: boolean }) {
                   : "Send reset link"}
             </button>
           </form>
+          {mode === "signin" && <a className="guest-entry-link" href="/demo">Explore interactive demo without signing in</a>}
           {mode === "forgot" ? (
             <button
               className="text-button"
